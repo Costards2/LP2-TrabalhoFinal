@@ -1,53 +1,41 @@
-package modelo;
+package model;
 
-public class Cliente {
+public class Cliente
+{
     private String nome;
     private String cpf;
     private String email;
     private float bonusAcumulado;
-    private Conta conta; 
 
-    public Cliente() {
-        this.bonusAcumulado = 0.0f;
+    public Cliente(String nome, String cpf, String email)
+    {
+        this.nome = nome;
+        this.cpf = cpf;
+        this.email = email;
+        this.bonusAcumulado = 0;
     }
-
-    public String getNome() {
-        return nome;
+    public String getNome(){
+        return this.nome;
     }
-
-    public void setNome(String nome) {
+    public String getCpf(){
+        return this.cpf;
+    }
+    public String getEmail(){
+        return this.email;
+    }
+    public float getBonusAcumulado(){
+        return this.bonusAcumulado;
+    }
+    public void setNome(String nome){
         this.nome = nome;
     }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public void setCpf(String cpf) {
+    public void setCpf(String cpf){
         this.cpf = cpf;
     }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
+    public void setEmail(String email){
         this.email = email;
     }
-
-    public float getBonusAcumulado() {
-        return bonusAcumulado;
-    }
-
-    public void setBonusAcumulado(float bonusAcumulado) {
+    public void setBonusAcumulado(float bonusAcumulado){
         this.bonusAcumulado = bonusAcumulado;
-    }
-
-    public Conta getConta() {
-        return conta;
-    }
-
-    public void setConta(Conta conta) {
-        this.conta = conta;
     }
 }

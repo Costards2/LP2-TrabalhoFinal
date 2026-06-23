@@ -4,6 +4,9 @@
  */
 package view;
 
+import java.awt.Image;
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author napol
@@ -17,6 +20,7 @@ public class CadastroComida extends javax.swing.JFrame {
      */
     public CadastroComida() {
         initComponents();
+        ajustarFundo();
     }
 
     /**
@@ -36,68 +40,64 @@ public class CadastroComida extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextPane1 = new javax.swing.JTextPane();
+        btSalvar = new javax.swing.JButton();
+        lblFundo = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Cadastro de Comida");
+        setMinimumSize(new java.awt.Dimension(424, 300));
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                formComponentResized(evt);
+            }
+        });
+        getContentPane().setLayout(null);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Cadastrar Comida");
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(121, 30, 180, 27);
 
+        jLabel2.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Nome:");
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(90, 79, 37, 16);
 
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        getContentPane().add(jTextField1);
+        jTextField1.setBounds(133, 75, 207, 24);
 
+        jLabel3.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Preço:");
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(90, 121, 37, 16);
 
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
+        getContentPane().add(jTextField2);
+        jTextField2.setBounds(133, 117, 207, 24);
 
-        jLabel4.setText("Descrição");
+        jLabel4.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setText("Descrição:");
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(90, 153, 75, 16);
 
         jScrollPane1.setViewportView(jTextPane1);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(128, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(121, 121, 121))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(68, 68, 68)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField2))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField1))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(34, 34, 34)
-                .addComponent(jLabel1)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(41, Short.MAX_VALUE))
-        );
+        getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(90, 175, 250, 51);
+
+        btSalvar.setText("Salvar");
+        btSalvar.addActionListener(this::btSalvarActionPerformed);
+        getContentPane().add(btSalvar);
+        btSalvar.setBounds(177, 244, 76, 27);
+        getContentPane().add(lblFundo);
+        lblFundo.setBounds(0, 30, 430, 310);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -110,32 +110,50 @@ public class CadastroComida extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField2ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btSalvarActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CadastroComida().setVisible(true));
+    private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
+        ajustarFundo();
+    }//GEN-LAST:event_formComponentResized
+
+    
+    private void ajustarFundo() {
+        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
+
+        int larguraOriginal = referencia.getIconWidth();
+        int alturaOriginal = referencia.getIconHeight();
+
+        int larguraPainel = getContentPane().getWidth();
+        int alturaPainel = getContentPane().getHeight();
+
+        if (larguraPainel > 0 && alturaPainel > 0) {
+            double proporcao = Math.max(
+                (double) larguraPainel / larguraOriginal,
+                (double) alturaPainel / alturaOriginal
+            );
+
+            int novaLargura = (int) (larguraOriginal * proporcao);
+            int novaAltura = (int) (alturaOriginal * proporcao);
+
+            Image fundoRedimensionado = referencia.getImage().getScaledInstance(
+                novaLargura,
+                novaAltura,
+                Image.SCALE_SMOOTH
+            );
+
+            lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
+            lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
+            lblFundo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            lblFundo.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
+
+            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btSalvar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -144,5 +162,6 @@ public class CadastroComida extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextPane jTextPane1;
+    private javax.swing.JLabel lblFundo;
     // End of variables declaration//GEN-END:variables
 }
