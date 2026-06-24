@@ -1,6 +1,2 @@
-view\Principal.class
-view\cadastroCliente.class
-view\CadastroComida.class
-model\Cliente.class
-view\Pagamento.class
-view\Principal$1.class
+view\CadastroComida$1.class
+view\CadastroCliente$1.class

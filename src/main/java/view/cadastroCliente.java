@@ -4,26 +4,32 @@
  */
 package view;
 
-import java.util.ArrayList;
-import javax.swing.JOptionPane;
-import model.Cliente;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import javax.swing.JLabel;
+
 
 /**
  *
  * @author napol
  */
-public class cadastroCliente extends javax.swing.JFrame {
+public class CadastroCliente extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(cadastroCliente.class.getName());
-    private ArrayList<Cliente> meusCli;
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroCliente.class.getName());
+    
 
     /**
      * Creates new form cadastroCliente
      */
-    public cadastroCliente(ArrayList<Cliente> meusCli) {
+    public CadastroCliente() {
         initComponents();
-        this.meusCli = meusCli;
-        
+        ajustarFundo();
+        criarLogo();
+       
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -35,6 +41,7 @@ public class cadastroCliente extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
         titulo = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
         titulo1 = new javax.swing.JLabel();
@@ -42,97 +49,76 @@ public class cadastroCliente extends javax.swing.JFrame {
         titulo2 = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
         titulo3 = new javax.swing.JLabel();
-        salvar = new javax.swing.JButton();
-        pesquisar = new javax.swing.JButton();
+        btSalvar = new javax.swing.JButton();
+        lblFundo = new javax.swing.JLabel();
+
+        jLabel1.setText("jLabel1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setMaximumSize(new java.awt.Dimension(400, 304));
+        setMinimumSize(new java.awt.Dimension(400, 304));
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                formComponentResized(evt);
+            }
+        });
+        getContentPane().setLayout(null);
 
         titulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
+        titulo.setForeground(new java.awt.Color(0, 0, 0));
         titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo.setText("Cadastro do Cliente");
         titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        getContentPane().add(titulo);
+        titulo.setBounds(100, 80, 197, 27);
 
         txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         txtNome.addActionListener(this::txtNomeActionPerformed);
+        getContentPane().add(txtNome);
+        txtNome.setBounds(140, 120, 173, 21);
 
         titulo1.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo1.setForeground(new java.awt.Color(0, 0, 0));
         titulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo1.setText("Nome:");
         titulo1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        getContentPane().add(titulo1);
+        titulo1.setBounds(90, 120, 50, 21);
 
         txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         txtCpf.addActionListener(this::txtCpfActionPerformed);
+        getContentPane().add(txtCpf);
+        txtCpf.setBounds(130, 160, 180, 21);
 
         titulo2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo2.setForeground(new java.awt.Color(0, 0, 0));
         titulo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo2.setText("CPF:");
         titulo2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        getContentPane().add(titulo2);
+        titulo2.setBounds(90, 160, 40, 21);
 
         txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         txtEmail.addActionListener(this::txtEmailActionPerformed);
+        getContentPane().add(txtEmail);
+        txtEmail.setBounds(140, 200, 170, 21);
 
         titulo3.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo3.setForeground(new java.awt.Color(0, 0, 0));
         titulo3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo3.setText("Email:");
         titulo3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        getContentPane().add(titulo3);
+        titulo3.setBounds(90, 200, 42, 21);
 
-        salvar.setText("Salvar");
-        salvar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        salvar.addActionListener(this::salvarActionPerformed);
-
-        pesquisar.setText("Pesquisar");
-        pesquisar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        pesquisar.addActionListener(this::pesquisarActionPerformed);
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(87, 87, 87)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(titulo)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(titulo1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(titulo2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCpf))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(titulo3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(salvar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pesquisar)))
-                .addGap(87, 87, 87))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(32, 32, 32)
-                .addComponent(titulo)
-                .addGap(38, 38, 38)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(titulo1))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtCpf, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(titulo2))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(titulo3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(salvar)
-                    .addComponent(pesquisar))
-                .addGap(32, 32, 32))
-        );
+        btSalvar.setBackground(new java.awt.Color(51, 51, 51));
+        btSalvar.setText("Salvar");
+        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btSalvar.addActionListener(this::btSalvarActionPerformed);
+        getContentPane().add(btSalvar);
+        btSalvar.setBounds(162, 245, 76, 27);
+        getContentPane().add(lblFundo);
+        lblFundo.setBounds(0, 0, 400, 320);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -149,29 +135,104 @@ public class cadastroCliente extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEmailActionPerformed
 
-    private void pesquisarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarActionPerformed
-        // TODO add your handling code here:
-        
-        for(Cliente cli: meusCli){
-            if(cli.getCpf().equals(txtCpf.getText())){
-                JOptionPane.showMessageDialog(rootPane,"Cliente encontrado");
-                txtNome.setText(cli.getNome());
-                txtEmail.setText(cli.getEmail());
-                break;
-            }
-        }
-    }//GEN-LAST:event_pesquisarActionPerformed
+    private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
+        //
+    }//GEN-LAST:event_btSalvarActionPerformed
 
-    private void salvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salvarActionPerformed
-        // TODO add your handling code here:
-        Cliente cli;
-        if(verificar()){
-            cli = new Cliente(txtNome.getText(), txtCpf.getText(), txtEmail.getText());
-            meusCli.add(cli);
-            JOptionPane.showMessageDialog(rootPane,"Cliente cadastrado");
-            limpar();
+    private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
+        ajustarFundo();
+        
+        if (lblLogo != null) {
+            int largura = lblLogo.getWidth();
+            int altura = lblLogo.getHeight();
+            int x = (getContentPane().getWidth() - largura) / 2;
+            int y = 2;
+
+            lblLogo.setBounds(x, y, largura, altura);
+            getContentPane().setComponentZOrder(lblLogo, 0);}
+    }//GEN-LAST:event_formComponentResized
+ 
+    private void ajustarFundo() {
+        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
+
+        int larguraOriginal = referencia.getIconWidth();
+        int alturaOriginal = referencia.getIconHeight();
+
+        int larguraPainel = getContentPane().getWidth();
+        int alturaPainel = getContentPane().getHeight();
+
+        if (larguraPainel > 0 && alturaPainel > 0) {
+            double proporcao = Math.max(
+                (double) larguraPainel / larguraOriginal,
+                (double) alturaPainel / alturaOriginal
+            );
+
+            int novaLargura = (int) (larguraOriginal * proporcao);
+            int novaAltura = (int) (alturaOriginal * proporcao);
+
+            Image fundoRedimensionado = referencia.getImage().getScaledInstance(
+                novaLargura,
+                novaAltura,
+                Image.SCALE_SMOOTH
+            );
+
+            lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
+            lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
+            lblFundo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            lblFundo.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
+
+            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
         }
-    }//GEN-LAST:event_salvarActionPerformed
+    }
+    
+    private void criarLogo() {
+        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/logo_sembck.png");
+
+        int larguraOriginal = referencia.getIconWidth();
+        int alturaOriginal = referencia.getIconHeight();
+
+        int larguraDesejada = 120;
+        int alturaDesejada = (alturaOriginal * larguraDesejada) / larguraOriginal;
+
+        BufferedImage original = new BufferedImage(
+            larguraOriginal,
+            alturaOriginal,
+            BufferedImage.TYPE_INT_ARGB
+        );
+
+        Graphics2D gOriginal = original.createGraphics();
+        gOriginal.drawImage(referencia.getImage(), 0, 0, null);
+        gOriginal.dispose();
+
+        BufferedImage redimensionada = new BufferedImage(
+            larguraDesejada,
+            alturaDesejada,
+            BufferedImage.TYPE_INT_ARGB
+        );
+
+        Graphics2D g2 = redimensionada.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.drawImage(original, 0, 0, larguraDesejada, alturaDesejada, null);
+        g2.dispose();
+
+        if (lblLogo == null) {
+            lblLogo = new JLabel();
+            lblLogo.setOpaque(false);
+            getContentPane().add(lblLogo);
+        }
+
+        lblLogo.setIcon(new ImageIcon(redimensionada));
+
+        int x = (getContentPane().getWidth() - larguraDesejada) / 2;
+        int y = 2;
+        lblLogo.setBounds(x, y, larguraDesejada, alturaDesejada);
+
+        getContentPane().setComponentZOrder(lblLogo, 0);
+        getContentPane().repaint();
+    }    
+    /*  
     
     private void limpar(){
         txtNome.setText(null);
@@ -182,24 +243,24 @@ public class cadastroCliente extends javax.swing.JFrame {
     private boolean verificar(){
         
         if(txtNome.getText().equals("")){
-            JOptionPane.showMessageDialog(rootPane,"Campo nome vazio");
+            JOptionPane.showMessageDialog(rootPane,"Informe o nome");
             return false;
         }
         else if(txtCpf.getText().equals("")){
-            JOptionPane.showMessageDialog(rootPane,"Campo CPF vazio");
+            JOptionPane.showMessageDialog(rootPane,"Informe o CPF");
             return false;
         }
         else if(txtEmail.getText().equals("")){
-            JOptionPane.showMessageDialog(rootPane,"Campo Email vazio");
+            JOptionPane.showMessageDialog(rootPane,"Informe o Email");
             return false;
         }
         return true;
-    }
-    
-
+    }*/
+    private javax.swing.JLabel lblLogo;
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton pesquisar;
-    private javax.swing.JButton salvar;
+    private javax.swing.JButton btSalvar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel lblFundo;
     private javax.swing.JLabel titulo;
     private javax.swing.JLabel titulo1;
     private javax.swing.JLabel titulo2;
