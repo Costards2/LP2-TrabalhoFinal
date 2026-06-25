@@ -4,7 +4,9 @@
  */
 package view;
 
+import java.awt.Image;
 import java.util.ArrayList;
+import javax.swing.ImageIcon;
 import model.Cliente;
 
 /**
@@ -20,6 +22,7 @@ public class Pagamento extends javax.swing.JFrame {
      */
     public Pagamento() {
         initComponents();
+        ajustarFundo();
     }
     
     public void preencheCli(){
@@ -41,67 +44,84 @@ public class Pagamento extends javax.swing.JFrame {
         btConcluir = new javax.swing.JButton();
         cmbFormaPagamento = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
+        lblFundo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(400, 300));
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                formComponentResized(evt);
+            }
+        });
+        getContentPane().setLayout(null);
 
         jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Pagamento");
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(145, 48, 114, 27);
+        getContentPane().add(cmbCliente);
+        cmbCliente.setBounds(89, 119, 228, 26);
 
         jLabel2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Cliente:");
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(90, 93, 195, 21);
 
         btConcluir.setText("Concluir");
+        getContentPane().add(btConcluir);
+        btConcluir.setBounds(163, 239, 77, 27);
+        getContentPane().add(cmbFormaPagamento);
+        cmbFormaPagamento.setBounds(89, 183, 228, 26);
 
         jLabel4.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Forma de Pagamento:");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap(87, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(btConcluir)
-                    .addComponent(jLabel1)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                    .addGap(1, 1, 1)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(cmbFormaPagamento, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(84, 84, 84))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap(48, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel2)
-                .addGap(5, 5, 5)
-                .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(11, 11, 11)
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmbFormaPagamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
-                .addComponent(btConcluir)
-                .addGap(42, 42, 42))
-        );
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(87, 156, 195, 21);
+        getContentPane().add(lblFundo);
+        lblFundo.setBounds(20, 10, 360, 290);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
+        ajustarFundo();
+    }//GEN-LAST:event_formComponentResized
+
+    private void ajustarFundo() {
+        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
+
+        int larguraOriginal = referencia.getIconWidth();
+        int alturaOriginal = referencia.getIconHeight();
+
+        int larguraPainel = getContentPane().getWidth();
+        int alturaPainel = getContentPane().getHeight();
+
+        if (larguraPainel > 0 && alturaPainel > 0) {
+            double proporcao = Math.max(
+                (double) larguraPainel / larguraOriginal,
+                (double) alturaPainel / alturaOriginal
+            );
+
+            int novaLargura = (int) (larguraOriginal * proporcao);
+            int novaAltura = (int) (alturaOriginal * proporcao);
+
+            Image fundoRedimensionado = referencia.getImage().getScaledInstance(
+                novaLargura,
+                novaAltura,
+                Image.SCALE_SMOOTH
+            );
+
+            lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
+            lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
+            lblFundo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            lblFundo.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
+
+            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btConcluir;
@@ -110,5 +130,6 @@ public class Pagamento extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel lblFundo;
     // End of variables declaration//GEN-END:variables
 }

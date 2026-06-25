@@ -25,7 +25,7 @@ public class Cozinha {
      }
      
      public void entregarPedido(PedidoCliente pedido){
-         pedido.setStatus("entregue");
+         pedido.setStatusPedido("entregue");
          listaPedidos.remove(pedido);
      }
 }

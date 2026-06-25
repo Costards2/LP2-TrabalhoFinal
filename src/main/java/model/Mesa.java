@@ -1,4 +1,5 @@
-package modelo;
+package model;
+import model.Cliente;
 
 public class Mesa {
     private int id;

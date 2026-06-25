@@ -34,14 +34,17 @@ public class CadastroComida extends javax.swing.JFrame {
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtNome = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        txtPreco = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextPane1 = new javax.swing.JTextPane();
+        txtDescricao = new javax.swing.JTextPane();
         btSalvar = new javax.swing.JButton();
         lblFundo = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtIngredientes = new javax.swing.JTextPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastro de Comida");
@@ -57,58 +60,69 @@ public class CadastroComida extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Cadastrar Comida");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(121, 30, 180, 27);
+        jLabel1.setBounds(110, 30, 182, 27);
 
         jLabel2.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Nome:");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(90, 79, 37, 16);
+        jLabel2.setBounds(80, 80, 40, 16);
 
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        getContentPane().add(jTextField1);
-        jTextField1.setBounds(133, 75, 207, 24);
+        txtNome.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        txtNome.addActionListener(this::txtNomeActionPerformed);
+        getContentPane().add(txtNome);
+        txtNome.setBounds(130, 80, 207, 24);
 
         jLabel3.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Preço:");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(90, 121, 37, 16);
+        jLabel3.setBounds(80, 120, 37, 16);
 
-        jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        getContentPane().add(jTextField2);
-        jTextField2.setBounds(133, 117, 207, 24);
+        txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        txtPreco.addActionListener(this::txtPrecoActionPerformed);
+        getContentPane().add(txtPreco);
+        txtPreco.setBounds(130, 120, 207, 24);
 
         jLabel4.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Descrição:");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(90, 153, 75, 16);
+        jLabel4.setBounds(80, 150, 75, 16);
 
-        jScrollPane1.setViewportView(jTextPane1);
+        jScrollPane1.setViewportView(txtDescricao);
 
         getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(90, 175, 250, 51);
+        jScrollPane1.setBounds(80, 170, 110, 51);
 
         btSalvar.setText("Salvar");
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(177, 244, 76, 27);
+        btSalvar.setBounds(170, 240, 76, 27);
         getContentPane().add(lblFundo);
-        lblFundo.setBounds(0, 30, 430, 310);
+        lblFundo.setBounds(0, 0, 400, 300);
+
+        jLabel5.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setText("Ingredientes:");
+        getContentPane().add(jLabel5);
+        jLabel5.setBounds(210, 150, 75, 16);
+
+        jScrollPane2.setViewportView(txtIngredientes);
+
+        getContentPane().add(jScrollPane2);
+        jScrollPane2.setBounds(210, 170, 120, 51);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNomeActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtNomeActionPerformed
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+    private void txtPrecoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPrecoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_txtPrecoActionPerformed
 
     private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
         // TODO add your handling code here:
@@ -158,10 +172,13 @@ public class CadastroComida extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextPane jTextPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblFundo;
+    private javax.swing.JTextPane txtDescricao;
+    private javax.swing.JTextPane txtIngredientes;
+    private javax.swing.JTextField txtNome;
+    private javax.swing.JTextField txtPreco;
     // End of variables declaration//GEN-END:variables
 }
