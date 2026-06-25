@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import model.Cliente;
 
 public class Conta
 {

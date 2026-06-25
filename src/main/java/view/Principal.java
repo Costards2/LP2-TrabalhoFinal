@@ -147,11 +147,13 @@ public class Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btCadastroGerenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroGerenteActionPerformed
-        System.exit(0);
+        CadastroGerente tela4 = new CadastroGerente();
+        tela4.setVisible(true);
     }//GEN-LAST:event_btCadastroGerenteActionPerformed
 
     private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharContaActionPerformed
-
+        Pagamento tela5 = new Pagamento();
+        tela5.setVisible(true); 
     }//GEN-LAST:event_btFecharContaActionPerformed
 
     private void btCadastroComidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroComidaActionPerformed
@@ -160,7 +162,8 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_btCadastroComidaActionPerformed
 
     private void btCadastroBebidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroBebidaActionPerformed
-        // TODO add your handling code here:
+        CadastroBebida tela3 = new CadastroBebida();
+        tela3.setVisible(true);
     }//GEN-LAST:event_btCadastroBebidaActionPerformed
 
     private void menuPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuPagarActionPerformed
