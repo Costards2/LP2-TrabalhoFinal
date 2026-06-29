@@ -4,19 +4,23 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 
 /**
- * @author napol
+ * @author Costard
  */
 public class Principal extends javax.swing.JFrame {
 
-    private model.Cozinha cozinhaCentral = new model.Cozinha();
-    private model.Gerente gerenteSistema = new model.Gerente("Admin", "000.000.000-00", "admin@restaurante.com", "123");
-    private model.Restaurante sistemaRestaurante = new model.Restaurante(gerenteSistema, cozinhaCentral);
+    private model.Cozinha cozinhaCentral;
+    private model.Gerente gerenteSistema;
+    private model.Restaurante sistemaRestaurante;
 
     public Principal() {
         initComponents();
         ImageIcon icon = new ImageIcon("src/main/java/view/Images/background.png");
         lblFundo.setIcon(icon);
         setLocationRelativeTo(null);
+        
+        cozinhaCentral = new model.Cozinha();
+        gerenteSistema = new model.Gerente("Admin", "000.000.000-00", "admin@restaurante.com", "123");
+        sistemaRestaurante = new model.Restaurante(gerenteSistema, cozinhaCentral);
     }
 
     public model.Restaurante getSistemaRestaurante() {
@@ -144,7 +148,7 @@ public class Principal extends javax.swing.JFrame {
     }                                                 
 
     private void btCadastroComidaActionPerformed(java.awt.event.ActionEvent evt) {                                                 
-        CadastroComida tela2 = new CadastroComida(this);
+        CadastroComida tela2 = new CadastroComida(this.sistemaRestaurante);
         tela2.setVisible(true);
     }                                                
 

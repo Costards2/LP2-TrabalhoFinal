@@ -3,6 +3,7 @@ package view;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import model.ItemComida;
+import model.Restaurante;
 
 /**
  *
@@ -13,10 +14,10 @@ public class CadastroComida extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroComida.class.getName());
     private String nome, descricao, ingredientes; 
     private float preco;
-    private Principal principal; 
+    private Restaurante restaurante; 
 
-    public CadastroComida(Principal principal) {
-        this.principal = principal; 
+    public CadastroComida(Restaurante restaurante) {
+        this.restaurante = restaurante; 
         initComponents();
         ajustarFundo();
     }
@@ -118,8 +119,8 @@ public class CadastroComida extends javax.swing.JFrame {
 
             ItemComida comida = new ItemComida(nomeDigitado, precoDigitado, "comida", descricaoDigitada, ingredientesDigitados);
 
-            if (this.principal != null) {
-                this.principal.getSistemaRestaurante().cadastrarItemCardapio(comida);
+            if (this.restaurante != null) {
+                this.restaurante.cadastrarItemComida(comida);
                 javax.swing.JOptionPane.showMessageDialog(this, "Comida cadastrada no cardápio com sucesso!");
                 
                 txtNome.setText("");

@@ -116,14 +116,33 @@ public class CadastroBebida extends javax.swing.JFrame {
     }//GEN-LAST:event_txtFornecedorActionPerformed
 
     private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
-        // TODO add your handling code here:
-        String nome = txtNome.getText();
-        String fornecedor = txtFornecedor.getText();
-        float preco = Float.parseFloat(txtPreco.getText());
-        
-        ItemBebida item = new ItemBebida(nome, preco, fornecedor);
-        
-        restaurante.cadastrarItemCardapio(item);
+         try {
+            String nomeDigitado = txtNome.getText();
+            String precoTexto = txtPreco.getText().replace(",", "."); 
+            String fornecedor = txtFornecedor.getText();
+
+            if (nomeDigitado.trim().isEmpty() || precoTexto.trim().isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Por favor, preencha o nome e o preço.");
+                return;
+            }
+
+            float precoDigitado = Float.parseFloat(precoTexto);
+
+            ItemBebida bebida = new ItemBebida(nomeDigitado, precoDigitado, fornecedor);
+
+            if (this.restaurante != null) {
+                this.restaurante.cadastrarItemBebida(bebida);
+                javax.swing.JOptionPane.showMessageDialog(this, "Bebida cadastrada no cardápio com sucesso!");
+                
+                txtNome.setText("");
+                txtPreco.setText("");
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro técnico: A referência da Tela Principal não foi definida.", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro: O preço deve ser um número válido.", "Erro de Formato", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btSalvarActionPerformed
 
     private void txtPreco1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPreco1ActionPerformed
