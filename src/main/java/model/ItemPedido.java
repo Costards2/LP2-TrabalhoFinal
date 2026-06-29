@@ -1,3 +1,5 @@
+package model;
+
 public class ItemPedido
 {
     private ItemCardapio item;
@@ -25,6 +27,6 @@ public class ItemPedido
     }
     
     public float calcularSubtotal() {
-        return this.item.getPrecoltem() * this.qnt;
+        return this.item.getPreco() * this.qnt;
     }
 }

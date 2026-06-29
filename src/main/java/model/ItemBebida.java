@@ -1,3 +1,5 @@
+package model;
+
 public class ItemBebida extends ItemCardapio {
 	private String fornecedor;
 
