@@ -65,12 +65,11 @@ public class CadastroCliente extends javax.swing.JFrame {
         getContentPane().setLayout(null);
 
         titulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
-        titulo.setForeground(new java.awt.Color(0, 0, 0));
         titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo.setText("Cadastro do Cliente");
         titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo);
-        titulo.setBounds(100, 80, 197, 27);
+        titulo.setBounds(100, 80, 197, 32);
 
         txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         txtNome.addActionListener(this::txtNomeActionPerformed);
@@ -78,12 +77,11 @@ public class CadastroCliente extends javax.swing.JFrame {
         txtNome.setBounds(140, 120, 173, 21);
 
         titulo1.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        titulo1.setForeground(new java.awt.Color(0, 0, 0));
         titulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo1.setText("Nome:");
         titulo1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo1);
-        titulo1.setBounds(90, 120, 50, 21);
+        titulo1.setBounds(90, 120, 50, 24);
 
         txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         txtCpf.addActionListener(this::txtCpfActionPerformed);
@@ -91,12 +89,11 @@ public class CadastroCliente extends javax.swing.JFrame {
         txtCpf.setBounds(130, 160, 180, 21);
 
         titulo2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        titulo2.setForeground(new java.awt.Color(0, 0, 0));
         titulo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo2.setText("CPF:");
         titulo2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo2);
-        titulo2.setBounds(90, 160, 40, 21);
+        titulo2.setBounds(90, 160, 40, 24);
 
         txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         txtEmail.addActionListener(this::txtEmailActionPerformed);
@@ -104,19 +101,18 @@ public class CadastroCliente extends javax.swing.JFrame {
         txtEmail.setBounds(140, 200, 170, 21);
 
         titulo3.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        titulo3.setForeground(new java.awt.Color(0, 0, 0));
         titulo3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo3.setText("Email:");
         titulo3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo3);
-        titulo3.setBounds(90, 200, 42, 21);
+        titulo3.setBounds(90, 200, 49, 24);
 
         btSalvar.setBackground(new java.awt.Color(51, 51, 51));
         btSalvar.setText("Salvar");
         btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(162, 245, 76, 27);
+        btSalvar.setBounds(162, 245, 72, 23);
         getContentPane().add(lblFundo);
         lblFundo.setBounds(0, 0, 400, 320);
 

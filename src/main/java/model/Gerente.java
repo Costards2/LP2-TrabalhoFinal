@@ -1,3 +1,5 @@
+package model; 
+
 /**
  *
  * @author mirella
@@ -43,6 +45,4 @@ public class Gerente {
     public void setSenha(String senha) {
         this.senha = senha;
     }
-    
-    
 }
