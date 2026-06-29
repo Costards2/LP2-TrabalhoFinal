@@ -6,7 +6,8 @@ package view;
 
 import java.awt.Image;
 import javax.swing.ImageIcon;
-
+import model.Restaurante;
+import model.ItemBebida;
 /**
  *
  * @author napol
@@ -14,13 +15,15 @@ import javax.swing.ImageIcon;
 public class CadastroBebida extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroBebida.class.getName());
-
+    private Restaurante restaurante;
     /**
      * Creates new form CadastroBebida
      */
-    public CadastroBebida() {
+    public CadastroBebida(Restaurante restaurante) {
         initComponents();
         ajustarFundo();
+        
+        this.restaurante = restaurante;
     }
 
     /**
@@ -114,6 +117,13 @@ public class CadastroBebida extends javax.swing.JFrame {
 
     private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
         // TODO add your handling code here:
+        String nome = txtNome.getText();
+        String fornecedor = txtFornecedor.getText();
+        float preco = Float.parseFloat(txtPreco.getText());
+        
+        ItemBebida item = new ItemBebida(nome, preco, fornecedor);
+        
+        restaurante.cadastrarItemCardapio(item);
     }//GEN-LAST:event_btSalvarActionPerformed
 
     private void txtPreco1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPreco1ActionPerformed

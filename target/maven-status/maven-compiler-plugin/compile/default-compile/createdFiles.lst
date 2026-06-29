@@ -1,16 +1,7 @@
-ItemComida.class
-Restaurante.class
-Cozinha.class
-ItemCardapio.class
-Gerente.class
 model\Mesa.class
 view\CadastroBebida.class
 view\CadastroBebida$1.class
-PedidoCliente.class
 view\CadastroComida$1.class
 view\CadastroCliente$1.class
 view\Pagamento$1.class
-Conta.class
 view\CadastroGerente.class
-ItemPedido.class
-ItemBebida.class

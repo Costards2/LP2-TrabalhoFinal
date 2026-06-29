@@ -1,5 +1,4 @@
 package model;
-import model.Cliente;
 
 public class Mesa {
     private int id;
@@ -11,7 +10,6 @@ public class Mesa {
         this.clienteMesa = null;
     }
 
-    // Métodos de negócio mapeados no UML
     public void ocuparMesa() {
         this.ocupado = true;
     }
@@ -25,27 +23,11 @@ public class Mesa {
         System.out.println("Acessando o cardápio da mesa: " + this.id);
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public boolean isOcupado() {
-        return ocupado;
-    }
-
-    public void setOcupado(boolean ocupado) {
-        this.ocupado = ocupado;
-    }
-
-    public Cliente getClienteMesa() {
-        return clienteMesa;
-    }
-
-    public void setClienteMesa(Cliente clienteMesa) {
-        this.clienteMesa = clienteMesa;
-    }
+    // Getters e Setters padrão
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public boolean isOcupado() { return ocupado; }
+    public void setOcupado(boolean ocupado) { this.ocupado = ocupado; }
+    public Cliente getClienteMesa() { return clienteMesa; }
+    public void setClienteMesa(Cliente clienteMesa) { this.clienteMesa = clienteMesa; }
 }
