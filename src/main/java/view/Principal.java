@@ -149,7 +149,7 @@ public class Principal extends javax.swing.JFrame {
     }                                                
 
     private void btCadastroBebidaActionPerformed(java.awt.event.ActionEvent evt) {                                                 
-        CadastroBebida tela3 = new CadastroBebida();
+        CadastroBebida tela3 = new CadastroBebida(this.sistemaRestaurante);
         tela3.setVisible(true);
     }                                                
 
