@@ -69,9 +69,9 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo.setText("Cadastro do Cliente");
         titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo);
-        titulo.setBounds(100, 80, 197, 32);
+        titulo.setBounds(100, 80, 197, 33);
 
-        txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome);
         txtNome.setBounds(140, 120, 173, 21);
@@ -81,9 +81,9 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo1.setText("Nome:");
         titulo1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo1);
-        titulo1.setBounds(90, 120, 50, 24);
+        titulo1.setBounds(90, 120, 50, 26);
 
-        txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         txtCpf.addActionListener(this::txtCpfActionPerformed);
         getContentPane().add(txtCpf);
         txtCpf.setBounds(130, 160, 180, 21);
@@ -93,9 +93,9 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo2.setText("CPF:");
         titulo2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo2);
-        titulo2.setBounds(90, 160, 40, 24);
+        titulo2.setBounds(90, 160, 40, 26);
 
-        txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         txtEmail.addActionListener(this::txtEmailActionPerformed);
         getContentPane().add(txtEmail);
         txtEmail.setBounds(140, 200, 170, 21);
@@ -105,14 +105,14 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo3.setText("Email:");
         titulo3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo3);
-        titulo3.setBounds(90, 200, 49, 24);
+        titulo3.setBounds(90, 200, 52, 26);
 
         btSalvar.setBackground(new java.awt.Color(51, 51, 51));
         btSalvar.setText("Salvar");
-        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(162, 245, 72, 23);
+        btSalvar.setBounds(162, 245, 72, 24);
         getContentPane().add(lblFundo);
         lblFundo.setBounds(0, 0, 400, 320);
 

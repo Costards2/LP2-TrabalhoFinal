@@ -106,6 +106,7 @@ public class Principal extends javax.swing.JFrame {
 
         btCardapio.setMnemonic('c');
         btCardapio.setText("Cardápio");
+        btCardapio.addActionListener(this::btCardapioActionPerformed);
         helpMenu.add(btCardapio);
 
         btMeusPedidos.setText("Meus Pedidos");
@@ -140,7 +141,7 @@ public class Principal extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>                        
+    }// </editor-fold>                          
 
     private void btCadastroClienteActionPerformed(java.awt.event.ActionEvent evt) {                                                  
         CadastroCliente tela1 = new CadastroCliente(); 
@@ -157,15 +158,20 @@ public class Principal extends javax.swing.JFrame {
         tela3.setVisible(true);
     }                                                
 
-    private void btCadastroGerenteActionPerformed(java.awt.event.ActionEvent evt) {                                                  
+    private void btCadastroGerenteActionPerformed(java.awt.event.ActionEvent evt) {                                                   
         CadastroGerente tela4 = new CadastroGerente();
         tela4.setVisible(true);
-    }                                                 
+    }                                                  
 
     private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {                                              
         Pagamento tela5 = new Pagamento();
         tela5.setVisible(true); 
     }                                             
+
+    private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {                                           
+        ViewCardapio telaCardapio = new ViewCardapio(this.sistemaRestaurante);
+        telaCardapio.setVisible(true);
+    }                                          
 
     private void menuPagarActionPerformed(java.awt.event.ActionEvent evt) {                                          
     }                                         
