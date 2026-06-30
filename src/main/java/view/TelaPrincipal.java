@@ -1,32 +1,44 @@
 package view;
 
+import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JDesktopPane;
 
 /**
- * @author napol
+ * Tela principal do sistema, centralizando o controle do Restaurante.
+ * @author Costard
  */
 public class TelaPrincipal extends javax.swing.JFrame {
-
+    
     private model.Cozinha cozinhaCentral;
     private model.Gerente gerenteSistema;
     private model.Restaurante sistemaRestaurante;
+    private javax.swing.JLabel lblLogo;
 
     public TelaPrincipal() {
         initComponents();
         
-        // Configurações da janela
-        this.setSize(900, 600);
-        this.setResizable(false);
-        this.setLocationRelativeTo(null);
+        // Padronização de tamanho solicitada
+        this.setSize(1324, 824);            
+        this.setResizable(false);           
+        this.setLocationRelativeTo(null);   
         
         // Inicialização do sistema
         cozinhaCentral = new model.Cozinha();
         gerenteSistema = new model.Gerente("Admin", "000.000.000-00", "admin@restaurante.com", "123");
         sistemaRestaurante = new model.Restaurante(gerenteSistema, cozinhaCentral);
         
-        // Inicializa o fundo
+        // Configuração visual
+        setupBackgroundAndLogo();
+    }
+
+    private void setupBackgroundAndLogo() {
         ajustarFundo();
+        criarLogo();
     }
 
     public model.Restaurante getSistemaRestaurante() {
@@ -108,14 +120,14 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(desktopPane));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(desktopPane));
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(desktopPane, javax.swing.GroupLayout.DEFAULT_SIZE, 1324, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(desktopPane, javax.swing.GroupLayout.DEFAULT_SIZE, 824, Short.MAX_VALUE));
 
         pack();
     }// </editor-fold>                        
 
     private void btCadastroClienteActionPerformed(java.awt.event.ActionEvent evt) {
-        new CadastroCliente().setVisible(true);
+        new CadastroCliente(this.sistemaRestaurante).setVisible(true);
     }
 
     private void btCadastroComidaActionPerformed(java.awt.event.ActionEvent evt) {
@@ -131,7 +143,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     }
 
     private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {
-        new Pagamento().setVisible(true);
+        // Implementação futura: new Pagamento().setVisible(true);
     }
 
     private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {
@@ -144,9 +156,15 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
     private void desktopPaneComponentResized(java.awt.event.ComponentEvent evt) {
         ajustarFundo();
+        if (lblLogo != null) {
+            int x = (desktopPane.getWidth() - lblLogo.getWidth()) / 2;
+            lblLogo.setLocation(x, 2);
+            desktopPane.setComponentZOrder(lblLogo, 0);
+        }
     }
 
     private void ajustarFundo() {
+        if (lblFundo == null) return;
         ImageIcon referencia = new ImageIcon("src/main/java/view/Images/background.png");
         int larguraPainel = desktopPane.getWidth();
         int alturaPainel = desktopPane.getHeight();
@@ -155,9 +173,27 @@ public class TelaPrincipal extends javax.swing.JFrame {
             Image fundoRedimensionado = referencia.getImage().getScaledInstance(larguraPainel, alturaPainel, Image.SCALE_SMOOTH);
             lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
             lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
-            // Garante que o fundo fique sempre atrás dos outros componentes
             desktopPane.setComponentZOrder(lblFundo, desktopPane.getComponentCount() - 1);
         }
+    }
+    
+    private void criarLogo() {
+        ImageIcon ref = new ImageIcon("src/main/java/view/Images/logo_sembck.png");
+        if (ref.getIconWidth() <= 0) return;
+
+        int w = 180; // Logo um pouco maior na tela principal
+        int h = (ref.getIconHeight() * w) / ref.getIconWidth();
+        
+        BufferedImage bi = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = bi.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g.drawImage(ref.getImage(), 0, 0, w, h, null);
+        g.dispose();
+        
+        lblLogo = new JLabel(new ImageIcon(bi));
+        lblLogo.setBounds((desktopPane.getWidth() - w) / 2, 2, w, h);
+        desktopPane.add(lblLogo);
+        desktopPane.setComponentZOrder(lblLogo, 0);
     }
 
     public static void main(String args[]) {
@@ -171,11 +207,10 @@ public class TelaPrincipal extends javax.swing.JFrame {
         } catch (Exception ex) {
             java.util.logging.Logger.getLogger(TelaPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-
         java.awt.EventQueue.invokeLater(() -> new TelaPrincipal().setVisible(true));
     }
 
-    // Variables declaration
+    // Variables declaration - do not modify
     private javax.swing.JMenuItem btCadastroBebida;
     private javax.swing.JMenuItem btCadastroCliente;
     private javax.swing.JMenuItem btCadastroComida;
