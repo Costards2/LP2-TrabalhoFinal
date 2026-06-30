@@ -19,7 +19,7 @@ public class Pagamento extends javax.swing.JFrame {
     public Pagamento() {
         initComponents();
         
-        this.setSize(1324, 824);              
+        this.setSize(900, 600);              
         this.setResizable(false);            
         this.setLocationRelativeTo(null);
         

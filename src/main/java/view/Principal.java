@@ -15,7 +15,7 @@ public class Principal extends javax.swing.JFrame {
     public Principal() {
         initComponents();
         
-        this.setSize(1324, 824);            
+        this.setSize(900, 600);            
         this.setResizable(false);           
         this.setLocationRelativeTo(null);   
         

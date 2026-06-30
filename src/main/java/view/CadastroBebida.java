@@ -16,7 +16,7 @@ public class CadastroBebida extends javax.swing.JFrame {
     public CadastroBebida(Restaurante restaurante) {
         initComponents();
         
-          this.setSize(1324, 824);
+          this.setSize(900,600);
         this.setResizable(false);
         this.setLocationRelativeTo(null);    
         
