@@ -85,108 +85,131 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(null);
 
-        jLabel1.setFont(new java.awt.Font("Liberation Sans", 0, 36));
+        jLabel1.setFont(new java.awt.Font("Liberation Sans", 0, 36)); // NOI18N
         jLabel1.setText("Cardápio");
+        jLabel1.setToolTipText("");
         getContentPane().add(jLabel1);
         jLabel1.setBounds(568, 16, 145, 42);
 
-        jLabel4.setFont(new java.awt.Font("Liberation Sans", 0, 24));
+        jLabel4.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Bebidas");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(656, 64, 620, 28);
+        jLabel4.setBounds(660, 60, 620, 28);
 
-        jLabel5.setFont(new java.awt.Font("Liberation Sans", 0, 24));
+        jLabel5.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Comidas");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(12, 64, 620, 28);
+        jLabel5.setBounds(20, 60, 620, 28);
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
-            new String [] { "Nome", "Descrição", "Ingredientes", "Preço" }
-        ) {
-            boolean[] canEdit = new boolean [] { false, false, false, false };
-            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
-        });
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Nome", "Descrição", "Ingredientes", "Preço"
+            }
+        ));
         jScrollPane1.setViewportView(jTable2);
+
         getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(6, 98, 620, 222);
+        jScrollPane1.setBounds(10, 100, 620, 222);
 
         jTable3.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
-            new String [] { "Nome", "Fornecedor", "Preço" }
-        ) {
-            boolean[] canEdit = new boolean [] { false, false, false };
-            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
-        });
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Nome", "Fornecedor", "Preço"
+            }
+        ));
         jScrollPane4.setViewportView(jTable3);
+
         getContentPane().add(jScrollPane4);
-        jScrollPane4.setBounds(656, 98, 620, 222);
+        jScrollPane4.setBounds(660, 100, 620, 222);
 
         jSpinner1.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
         getContentPane().add(jSpinner1);
         jSpinner1.setBounds(126, 338, 129, 24);
 
-        jLabel2.setFont(new java.awt.Font("Liberation Sans", 0, 18));
+        jLabel2.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel2.setText("Quantidade:");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(6, 338, 114, 22);
+        jLabel2.setBounds(10, 340, 114, 22);
 
         jButton1.setBackground(new java.awt.Color(51, 255, 255));
-        jButton1.setFont(new java.awt.Font("Liberation Sans", 1, 15));
+        jButton1.setFont(new java.awt.Font("Liberation Sans", 1, 15)); // NOI18N
         jButton1.setText("Adicionar ao pedido");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
-            }
-        });
+        jButton1.addActionListener(this::jButton1ActionPerformed);
         getContentPane().add(jButton1);
         jButton1.setBounds(273, 338, 235, 24);
 
+        jTable4.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Nome", "Descrição", "Ingredientes", "Preço"
+            }
+        ));
         jScrollPane5.setViewportView(jTable4);
+
         getContentPane().add(jScrollPane5);
         jScrollPane5.setBounds(0, 0, 0, 0);
 
-        jLabel6.setText(" ");
+        jLabel6.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel6.setText("Meu carrinho");
         getContentPane().add(jLabel6);
         jLabel6.setBounds(0, 0, 0, 0);
 
-        jLabel7.setFont(new java.awt.Font("Liberation Sans", 0, 24));
+        jLabel7.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel7.setText("Meu carrinho");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(6, 374, 1270, 28);
+        jLabel7.setBounds(10, 370, 1270, 28);
 
         jTable5.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
-            new String [] { "Item", "Preço unitário", "Quantidade", "Preço total" }
-        ) {
-            boolean[] canEdit = new boolean [] { false, false, false, false };
-            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
-        });
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Item", "Preço unitário", "Quantidade", "Preço total"
+            }
+        ));
         jScrollPane6.setViewportView(jTable5);
-        getContentPane().add(jScrollPane6);
-        jScrollPane6.setBounds(6, 408, 1270, 210);
 
-        jLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 24));
+        getContentPane().add(jScrollPane6);
+        jScrollPane6.setBounds(10, 410, 1270, 210);
+
+        jLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Total Pedido: R$ 0,00");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(6, 630, 1270, 28);
+        jLabel3.setBounds(500, 630, 250, 28);
 
         jButton2.setBackground(new java.awt.Color(51, 255, 51));
-        jButton2.setFont(new java.awt.Font("Liberation Sans", 1, 24));
+        jButton2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jButton2.setText("Fazer pedido");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
-            }
-        });
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         getContentPane().add(jButton2);
-        jButton2.setBounds(12, 670, 1264, 34);
+        jButton2.setBounds(510, 680, 240, 34);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
