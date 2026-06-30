@@ -22,7 +22,7 @@ public class CadastroComida extends javax.swing.JFrame {
         this.restaurante = restaurante; 
         initComponents();
         
-        this.setSize(1324, 824);            
+        this.setSize(900, 600);            
         this.setResizable(false);           
         this.setLocationRelativeTo(null);   
         
@@ -58,35 +58,30 @@ public class CadastroComida extends javax.swing.JFrame {
         });
         getContentPane().setLayout(null);
 
-        labelTitulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24));
+        labelTitulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         labelTitulo.setText("Cadastrar Comida");
         getContentPane().add(labelTitulo);
         labelTitulo.setBounds(110, 30, 182, 32);
 
-        labelNome.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
+        labelNome.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelNome.setText("Nome:");
         getContentPane().add(labelNome);
         labelNome.setBounds(80, 80, 40, 19);
 
-        txtNome.setFont(new java.awt.Font("Segoe UI", 0, 10));
+        txtNome.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         getContentPane().add(txtNome);
         txtNome.setBounds(130, 80, 207, 20);
 
-        labelPreco.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
+        labelPreco.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelPreco.setText("Preço:");
         getContentPane().add(labelPreco);
         labelPreco.setBounds(80, 120, 37, 19);
 
-        txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10));
-        txtPreco.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtPrecoActionPerformed(evt);
-            }
-        });
+        txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         getContentPane().add(txtPreco);
         txtPreco.setBounds(130, 120, 207, 20);
 
-        labelDescricao.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
+        labelDescricao.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelDescricao.setText("Descrição:");
         getContentPane().add(labelDescricao);
         labelDescricao.setBounds(80, 150, 75, 19);
@@ -97,17 +92,13 @@ public class CadastroComida extends javax.swing.JFrame {
         jScrollPane1.setBounds(80, 170, 110, 51);
 
         btSalvar.setText("Salvar");
-        btSalvar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btSalvarActionPerformed(evt);
-            }
-        });
+        btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
         btSalvar.setBounds(170, 240, 72, 23);
         getContentPane().add(lblFundo);
         lblFundo.setBounds(0, 0, 400, 300);
 
-        labelIngredientes.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
+        labelIngredientes.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelIngredientes.setText("Ingredientes:");
         getContentPane().add(labelIngredientes);
         labelIngredientes.setBounds(210, 150, 75, 19);
