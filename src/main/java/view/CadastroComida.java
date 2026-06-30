@@ -21,12 +21,10 @@ public class CadastroComida extends javax.swing.JFrame {
     public CadastroComida(Restaurante restaurante) {
         this.restaurante = restaurante; 
         initComponents();
-        
-        this.setSize(900, 600);            
+                    
         this.setResizable(false);           
         this.setLocationRelativeTo(null);   
         
-        ajustarFundo();
         criarLogo();
     }
 
@@ -34,6 +32,7 @@ public class CadastroComida extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblFundo = new javax.swing.JLabel();
         labelTitulo = new javax.swing.JLabel();
         labelNome = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
@@ -43,14 +42,14 @@ public class CadastroComida extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         txtDescricao = new javax.swing.JTextPane();
         btSalvar = new javax.swing.JButton();
-        lblFundo = new javax.swing.JLabel();
         labelIngredientes = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtIngredientes = new javax.swing.JTextPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastro de Comida");
-        setMinimumSize(new java.awt.Dimension(424, 300));
+        setMaximumSize(new java.awt.Dimension(700, 400));
+        setMinimumSize(new java.awt.Dimension(700, 400));
         addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 formComponentResized(evt);
@@ -61,52 +60,50 @@ public class CadastroComida extends javax.swing.JFrame {
         labelTitulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         labelTitulo.setText("Cadastrar Comida");
         getContentPane().add(labelTitulo);
-        labelTitulo.setBounds(110, 30, 182, 32);
+        labelTitulo.setBounds(250, 90, 182, 27);
 
         labelNome.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelNome.setText("Nome:");
         getContentPane().add(labelNome);
-        labelNome.setBounds(80, 80, 40, 19);
+        labelNome.setBounds(180, 130, 40, 16);
 
         txtNome.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         getContentPane().add(txtNome);
-        txtNome.setBounds(130, 80, 207, 20);
+        txtNome.setBounds(240, 130, 250, 24);
 
         labelPreco.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelPreco.setText("Preço:");
         getContentPane().add(labelPreco);
-        labelPreco.setBounds(80, 120, 37, 19);
+        labelPreco.setBounds(180, 180, 37, 16);
 
         txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         getContentPane().add(txtPreco);
-        txtPreco.setBounds(130, 120, 207, 20);
+        txtPreco.setBounds(240, 180, 250, 24);
 
         labelDescricao.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelDescricao.setText("Descrição:");
         getContentPane().add(labelDescricao);
-        labelDescricao.setBounds(80, 150, 75, 19);
+        labelDescricao.setBounds(180, 220, 75, 16);
 
         jScrollPane1.setViewportView(txtDescricao);
 
         getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(80, 170, 110, 51);
+        jScrollPane1.setBounds(180, 240, 130, 70);
 
         btSalvar.setText("Salvar");
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(170, 240, 72, 23);
-        getContentPane().add(lblFundo);
-        lblFundo.setBounds(0, 0, 400, 300);
+        btSalvar.setBounds(300, 320, 76, 27);
 
         labelIngredientes.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelIngredientes.setText("Ingredientes:");
         getContentPane().add(labelIngredientes);
-        labelIngredientes.setBounds(210, 150, 75, 19);
+        labelIngredientes.setBounds(350, 220, 75, 16);
 
         jScrollPane2.setViewportView(txtIngredientes);
 
         getContentPane().add(jScrollPane2);
-        jScrollPane2.setBounds(210, 170, 120, 51);
+        jScrollPane2.setBounds(350, 240, 150, 70);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -147,36 +144,18 @@ public class CadastroComida extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPrecoActionPerformed
 
     private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
-        ajustarFundo();
+
         
         if (lblLogo != null) {
             int largura = lblLogo.getWidth();
             int altura = lblLogo.getHeight();
             int x = (getContentPane().getWidth() - largura) / 2;
-            int y = 2;
+            int y = 1;
             lblLogo.setBounds(x, y, largura, altura);
             getContentPane().setComponentZOrder(lblLogo, 0);
         }
     }//GEN-LAST:event_formComponentResized
 
-    private void ajustarFundo() {
-        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
-        int larguraOriginal = referencia.getIconWidth();
-        int alturaOriginal = referencia.getIconHeight();
-        int larguraPainel = getContentPane().getWidth();
-        int alturaPainel = getContentPane().getHeight();
-
-        if (larguraPainel > 0 && alturaPainel > 0) {
-            double proporcao = Math.max((double) larguraPainel / larguraOriginal, (double) alturaPainel / alturaOriginal);
-            int novaLargura = (int) (larguraOriginal * proporcao);
-            int novaAltura = (int) (alturaOriginal * proporcao);
-
-            Image fundoRedimensionado = referencia.getImage().getScaledInstance(novaLargura, novaAltura, Image.SCALE_SMOOTH);
-            lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
-            lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
-            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
-        }
-    }
     
     private void criarLogo() {
         ImageIcon referencia = new ImageIcon("src/main/java/view/Images/logo_sembck.png");
