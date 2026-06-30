@@ -14,6 +14,10 @@ public class Conta {
         this.listaPedidos = new ArrayList<PedidoCliente>();
     }
     
+    public ArrayList<PedidoCliente> getPedidos() {
+        return this.listaPedidos;
+    }
+    
     public float fecharConta(Cliente c) {
         float somaPedidos = 0.00f;
         
