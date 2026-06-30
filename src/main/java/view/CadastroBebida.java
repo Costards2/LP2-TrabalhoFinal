@@ -12,12 +12,12 @@ public class CadastroBebida extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroBebida.class.getName());
     private Restaurante restaurante;
-
+    
     public CadastroBebida(Restaurante restaurante) {
         initComponents();
         
-        this.setSize(800, 600);              
-        this.setResizable(false);            
+          this.setSize(1324, 824);
+        this.setResizable(false);
         this.setLocationRelativeTo(null);    
         
         ajustarFundo();
