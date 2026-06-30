@@ -1,34 +1,27 @@
 package view;
 
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.RenderingHints;
-import java.awt.image.BufferedImage;
+
 import javax.swing.ImageIcon;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
+import java.awt.image.BufferedImage;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 
 /**
- * Tela de cadastro de clientes do sistema de restaurante.
- * @author Costard
+ * @author napol
  */
 public class CadastroCliente extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroCliente.class.getName());
     private javax.swing.JLabel lblLogo;
-    private model.Restaurante restaurante;
     
-    public CadastroCliente(model.Restaurante restaurante) {
-        this.restaurante = restaurante;
+    public CadastroCliente() {
         initComponents();
-        
-        // Configurações de janela
-        this.setSize(1324, 824);            
+                 
         this.setResizable(false);           
         this.setLocationRelativeTo(null);
         
-        // Configuração visual
-        ajustarFundo();
         criarLogo();
     }
 
@@ -36,18 +29,22 @@ public class CadastroCliente extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
         titulo = new javax.swing.JLabel();
-        lblNome = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
-        lblCpf = new javax.swing.JLabel();
+        titulo1 = new javax.swing.JLabel();
         txtCpf = new javax.swing.JTextField();
-        lblEmail = new javax.swing.JLabel();
+        titulo2 = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
+        titulo3 = new javax.swing.JLabel();
         btSalvar = new javax.swing.JButton();
-        lblFundo = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+
+        jLabel1.setText("jLabel1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setMinimumSize(new java.awt.Dimension(400, 304));
+        setMaximumSize(new java.awt.Dimension(700, 400));
+        setMinimumSize(new java.awt.Dimension(700, 400));
         addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 formComponentResized(evt);
@@ -58,70 +55,64 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo.setText("Cadastro do Cliente");
+        titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo);
-        titulo.setBounds(100, 80, 200, 33);
+        titulo.setBounds(250, 90, 197, 27);
 
-        lblNome.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        lblNome.setText("Nome:");
-        getContentPane().add(lblNome);
-        lblNome.setBounds(90, 120, 50, 26);
+        txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome);
-        txtNome.setBounds(140, 120, 173, 21);
+        txtNome.setBounds(260, 140, 230, 20);
 
-        lblCpf.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        lblCpf.setText("CPF:");
-        getContentPane().add(lblCpf);
-        lblCpf.setBounds(90, 160, 40, 26);
+        titulo1.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titulo1.setText("Nome:");
+        titulo1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        getContentPane().add(titulo1);
+        titulo1.setBounds(180, 140, 50, 21);
+
+        txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtCpf.addActionListener(this::txtCpfActionPerformed);
         getContentPane().add(txtCpf);
-        txtCpf.setBounds(130, 160, 180, 21);
+        txtCpf.setBounds(260, 200, 230, 21);
 
-        lblEmail.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        lblEmail.setText("Email:");
-        getContentPane().add(lblEmail);
-        lblEmail.setBounds(90, 200, 52, 26);
+        titulo2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titulo2.setText("CPF:");
+        titulo2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        getContentPane().add(titulo2);
+        titulo2.setBounds(180, 200, 40, 21);
+
+        txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtEmail.addActionListener(this::txtEmailActionPerformed);
         getContentPane().add(txtEmail);
-        txtEmail.setBounds(140, 200, 170, 21);
+        txtEmail.setBounds(260, 270, 230, 21);
+
+        titulo3.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titulo3.setText("Email:");
+        titulo3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        getContentPane().add(titulo3);
+        titulo3.setBounds(180, 270, 42, 21);
 
         btSalvar.setBackground(new java.awt.Color(51, 51, 51));
-        btSalvar.setForeground(new java.awt.Color(255, 255, 255));
         btSalvar.setText("Salvar");
+        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(160, 250, 80, 30);
-        getContentPane().add(lblFundo);
-        lblFundo.setBounds(0, 0, 400, 320);
+        btSalvar.setBounds(290, 330, 90, 30);
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(330, 50, 0, 0);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {                                         
-        String nome = txtNome.getText().trim();
-        String cpf = txtCpf.getText().trim();
-        String email = txtEmail.getText().trim();
+    private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btSalvarActionPerformed
 
-        if (nome.isEmpty() || cpf.isEmpty() || email.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Por favor, preencha todos os campos.", "Aviso", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+    private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
 
-        if (this.restaurante != null) {
-            model.Cliente novoCliente = new model.Cliente(nome, cpf, email);
-            this.restaurante.adicionarCliente(novoCliente);
-            
-            JOptionPane.showMessageDialog(this, "Cliente " + nome + " cadastrado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
-            
-            // Limpa os campos após salvar
-            txtNome.setText("");
-            txtCpf.setText("");
-            txtEmail.setText("");
-        } else {
-            JOptionPane.showMessageDialog(this, "Erro: Sistema não está conectado.", "Erro", JOptionPane.ERROR_MESSAGE);
-        }
-    }                                        
-
-    private void formComponentResized(java.awt.event.ComponentEvent evt) {
-        ajustarFundo();
-        
         if (lblLogo != null) {
             int largura = lblLogo.getWidth();
             int altura = lblLogo.getHeight();
@@ -130,28 +121,8 @@ public class CadastroCliente extends javax.swing.JFrame {
             lblLogo.setBounds(x, y, largura, altura);
             getContentPane().setComponentZOrder(lblLogo, 0);
         }
-    }
+    }//GEN-LAST:event_formComponentResized
 
-    private void ajustarFundo() {
-        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
-        int larguraOriginal = referencia.getIconWidth();
-        int alturaOriginal = referencia.getIconHeight();
-        int larguraPainel = getContentPane().getWidth();
-        int alturaPainel = getContentPane().getHeight();
-
-        if (larguraPainel > 0 && alturaPainel > 0) {
-            // Calcula escala para preencher o painel
-            double proporcao = Math.max((double) larguraPainel / larguraOriginal, (double) alturaPainel / alturaOriginal);
-            int novaLargura = (int) (larguraOriginal * proporcao);
-            int novaAltura = (int) (alturaOriginal * proporcao);
-
-            Image fundoRedimensionado = referencia.getImage().getScaledInstance(novaLargura, novaAltura, Image.SCALE_SMOOTH);
-            lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
-            lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
-            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
-        }
-    }
-    
     private void criarLogo() {
         ImageIcon referencia = new ImageIcon("src/main/java/view/Images/logo_sembck.png");
         int larguraOriginal = referencia.getIconWidth();
@@ -179,13 +150,26 @@ public class CadastroCliente extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btSalvar;
-    private javax.swing.JLabel lblCpf;
-    private javax.swing.JLabel lblEmail;
-    private javax.swing.JLabel lblFundo;
-    private javax.swing.JLabel lblNome;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel titulo;
+    private javax.swing.JLabel titulo1;
+    private javax.swing.JLabel titulo2;
+    private javax.swing.JLabel titulo3;
     private javax.swing.JTextField txtCpf;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtNome;
     // End of variables declaration//GEN-END:variables
+
+    private void txtCpfActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtEmailActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtNomeActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
