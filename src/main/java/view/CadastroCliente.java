@@ -1,9 +1,10 @@
 package view;
 
-import java.awt.Image;
+
 import javax.swing.ImageIcon;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import javax.swing.JLabel;
 
@@ -17,12 +18,10 @@ public class CadastroCliente extends javax.swing.JFrame {
     
     public CadastroCliente() {
         initComponents();
-        
-        this.setSize(1324, 824);            
+                 
         this.setResizable(false);           
         this.setLocationRelativeTo(null);
         
-        ajustarFundo();
         criarLogo();
     }
 
@@ -39,12 +38,13 @@ public class CadastroCliente extends javax.swing.JFrame {
         txtEmail = new javax.swing.JTextField();
         titulo3 = new javax.swing.JLabel();
         btSalvar = new javax.swing.JButton();
-        lblFundo = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
 
         jLabel1.setText("jLabel1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setMinimumSize(new java.awt.Dimension(400, 304));
+        setMaximumSize(new java.awt.Dimension(700, 400));
+        setMinimumSize(new java.awt.Dimension(700, 400));
         addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 formComponentResized(evt);
@@ -52,44 +52,57 @@ public class CadastroCliente extends javax.swing.JFrame {
         });
         getContentPane().setLayout(null);
 
-        titulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24));
+        titulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo.setText("Cadastro do Cliente");
+        titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo);
-        titulo.setBounds(100, 80, 197, 33);
+        titulo.setBounds(250, 90, 197, 27);
+
+        txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome);
-        txtNome.setBounds(140, 120, 173, 21);
+        txtNome.setBounds(260, 140, 230, 20);
 
-        titulo1.setFont(new java.awt.Font("Tw Cen MT", 0, 18));
+        titulo1.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo1.setText("Nome:");
+        titulo1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo1);
-        titulo1.setBounds(90, 120, 50, 26);
+        titulo1.setBounds(180, 140, 50, 21);
+
+        txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtCpf.addActionListener(this::txtCpfActionPerformed);
         getContentPane().add(txtCpf);
-        txtCpf.setBounds(130, 160, 180, 21);
+        txtCpf.setBounds(260, 200, 230, 21);
 
-        titulo2.setFont(new java.awt.Font("Tw Cen MT", 0, 18));
+        titulo2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo2.setText("CPF:");
+        titulo2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo2);
-        titulo2.setBounds(90, 160, 40, 26);
-        getContentPane().add(txtEmail);
-        txtEmail.setBounds(140, 200, 170, 21);
+        titulo2.setBounds(180, 200, 40, 21);
 
-        titulo3.setFont(new java.awt.Font("Tw Cen MT", 0, 18));
+        txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtEmail.addActionListener(this::txtEmailActionPerformed);
+        getContentPane().add(txtEmail);
+        txtEmail.setBounds(260, 270, 230, 21);
+
+        titulo3.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo3.setText("Email:");
+        titulo3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo3);
-        titulo3.setBounds(90, 200, 52, 26);
+        titulo3.setBounds(180, 270, 42, 21);
 
         btSalvar.setBackground(new java.awt.Color(51, 51, 51));
         btSalvar.setText("Salvar");
-        btSalvar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btSalvarActionPerformed(evt);
-            }
-        });
+        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(162, 245, 72, 24);
-        getContentPane().add(lblFundo);
-        lblFundo.setBounds(0, 0, 400, 320);
+        btSalvar.setBounds(290, 330, 90, 30);
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(330, 50, 0, 0);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -99,8 +112,7 @@ public class CadastroCliente extends javax.swing.JFrame {
     }//GEN-LAST:event_btSalvarActionPerformed
 
     private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
-        ajustarFundo();
-        
+
         if (lblLogo != null) {
             int largura = lblLogo.getWidth();
             int altura = lblLogo.getHeight();
@@ -111,25 +123,6 @@ public class CadastroCliente extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_formComponentResized
 
-    private void ajustarFundo() {
-        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
-        int larguraOriginal = referencia.getIconWidth();
-        int alturaOriginal = referencia.getIconHeight();
-        int larguraPainel = getContentPane().getWidth();
-        int alturaPainel = getContentPane().getHeight();
-
-        if (larguraPainel > 0 && alturaPainel > 0) {
-            double proporcao = Math.max((double) larguraPainel / larguraOriginal, (double) alturaPainel / alturaOriginal);
-            int novaLargura = (int) (larguraOriginal * proporcao);
-            int novaAltura = (int) (alturaOriginal * proporcao);
-
-            Image fundoRedimensionado = referencia.getImage().getScaledInstance(novaLargura, novaAltura, Image.SCALE_SMOOTH);
-            lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
-            lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
-            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
-        }
-    }
-    
     private void criarLogo() {
         ImageIcon referencia = new ImageIcon("src/main/java/view/Images/logo_sembck.png");
         int larguraOriginal = referencia.getIconWidth();
@@ -158,7 +151,7 @@ public class CadastroCliente extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btSalvar;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel lblFundo;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel titulo;
     private javax.swing.JLabel titulo1;
     private javax.swing.JLabel titulo2;
@@ -167,4 +160,16 @@ public class CadastroCliente extends javax.swing.JFrame {
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtNome;
     // End of variables declaration//GEN-END:variables
+
+    private void txtCpfActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtEmailActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtNomeActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
