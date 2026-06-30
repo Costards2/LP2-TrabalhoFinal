@@ -31,8 +31,12 @@ public class GerenciarProduto extends javax.swing.JFrame {
      */
     public GerenciarProduto(Restaurante restaurante) {
         initComponents();
+        
+        this.setSize(1324, 824);              
+        this.setResizable(false);            
+        this.setLocationRelativeTo(null);
+        
         this.restaurante = restaurante;
-        setLocationRelativeTo(null); // Centraliza a janela na tela
         carregarTabelas();
     }
 
@@ -89,7 +93,6 @@ public class GerenciarProduto extends javax.swing.JFrame {
         bebidasIncluirButton = new javax.swing.JButton();
         bebidasExcluirButton = new javax.swing.JButton();
 
-        // Alterado de EXIT_ON_CLOSE para DISPOSE_ON_CLOSE para não fechar o sistema inteiro
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(860, 560));
 
@@ -206,7 +209,6 @@ public class GerenciarProduto extends javax.swing.JFrame {
         CadastroComida telaCadastroComida = new CadastroComida(this.restaurante);
         telaCadastroComida.setVisible(true);
         
-        // Adiciona um listener para atualizar a tabela caso a tela de cadastro seja fechada
         telaCadastroComida.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
@@ -233,13 +235,11 @@ public class GerenciarProduto extends javax.swing.JFrame {
                 "Confirmar Exclusão", JOptionPane.YES_NO_OPTION);
                 
         if (confirmacao == JOptionPane.YES_OPTION) {
-            // Remove da lista interna de comidas do cardápio global
             restaurante.removerItemCardapio(nomeComida);
-            // Remove da lista específica de comidas
             restaurante.getComidas().removeIf(comida -> comida.getNome().equals(nomeComida));
             
             JOptionPane.showMessageDialog(this, "Comida excluída com sucesso!");
-            carregarTabelas(); // Recarrega os dados na tabela visual
+            carregarTabelas(); 
         }
     }                                                    
 
@@ -250,7 +250,6 @@ public class GerenciarProduto extends javax.swing.JFrame {
         CadastroBebida telaCadastroBebida = new CadastroBebida(this.restaurante);
         telaCadastroBebida.setVisible(true);
         
-        // Adiciona um listener para atualizar a tabela caso a tela de cadastro seja fechada
         telaCadastroBebida.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
@@ -277,13 +276,11 @@ public class GerenciarProduto extends javax.swing.JFrame {
                 "Confirmar Exclusão", JOptionPane.YES_NO_OPTION);
                 
         if (confirmacao == JOptionPane.YES_OPTION) {
-            // Remove da lista interna do cardápio global
             restaurante.removerItemCardapio(nomeBebida);
-            // Remove da lista específica de bebidas
             restaurante.getBebidas().removeIf(bebida -> bebida.getNome().equals(nomeBebida));
             
             JOptionPane.showMessageDialog(this, "Bebida excluída com sucesso!");
-            carregarTabelas(); // Recarrega os dados na tabela visual
+            carregarTabelas(); 
         }
     }                                                    
 
@@ -323,3 +320,4 @@ public class GerenciarProduto extends javax.swing.JFrame {
     private javax.swing.JScrollPane tabelaComidas;
     // End of variables declaration                     
 }
+

@@ -14,9 +14,13 @@ public class Principal extends javax.swing.JFrame {
 
     public Principal() {
         initComponents();
+        
+        this.setSize(1324, 824);              
+        this.setResizable(false);            
+        this.setLocationRelativeTo(null);    
+        
         ImageIcon icon = new ImageIcon("src/main/java/view/Images/background.png");
         lblFundo.setIcon(icon);
-        setLocationRelativeTo(null);
         
         cozinhaCentral = new model.Cozinha();
         gerenteSistema = new model.Gerente("Admin", "000.000.000-00", "admin@restaurante.com", "123");
@@ -158,14 +162,15 @@ public class Principal extends javax.swing.JFrame {
         tela3.setVisible(true);
     }                                                
 
-    private void btCadastroGerenteActionPerformed(java.awt.event.ActionEvent evt) {                                                   
-        CadastroGerente tela4 = new CadastroGerente();
+    private void btCadastroGerenteActionPerformed(java.awt.event.ActionEvent evt) {                                                  
+        CadastroGerente tela4 = new CadastroGerente(this.sistemaRestaurante);
         tela4.setVisible(true);
-    }                                                  
+    }                                                 
 
     private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {                                              
-        Pagamento tela5 = new Pagamento();
-        tela5.setVisible(true); 
+        // Injetando a instância do restaurante para a tela de pagamento
+        //Pagamento tela5 = new Pagamento(this.sistemaRestaurante);
+        //tela5.setVisible(true); 
     }                                             
 
     private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {                                           
@@ -252,3 +257,4 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenu menuPagar;
     // End of variables declaration                     
 }
+

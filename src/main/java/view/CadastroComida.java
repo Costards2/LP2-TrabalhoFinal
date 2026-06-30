@@ -19,6 +19,11 @@ public class CadastroComida extends javax.swing.JFrame {
     public CadastroComida(Restaurante restaurante) {
         this.restaurante = restaurante; 
         initComponents();
+        
+        this.setSize(1324, 824);              
+        this.setResizable(false);            
+        this.setLocationRelativeTo(null);    
+        
         ajustarFundo();
     }
 
@@ -70,6 +75,7 @@ public class CadastroComida extends javax.swing.JFrame {
         labelPreco.setBounds(80, 120, 37, 19);
 
         txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        txtPreco.addActionListener(this::txtPrecoActionPerformed);
         getContentPane().add(txtPreco);
         txtPreco.setBounds(130, 120, 207, 20);
 
@@ -101,7 +107,7 @@ public class CadastroComida extends javax.swing.JFrame {
         jScrollPane2.setBounds(210, 170, 120, 51);
 
         pack();
-    }// </editor-fold>                        
+    }// </editor-fold>                          
 
     private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {                                         
         try {
@@ -135,6 +141,9 @@ public class CadastroComida extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro: O preço deve ser um número válido.", "Erro de Formato", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }                                        
+
+    private void txtPrecoActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    }
 
     private void formComponentResized(java.awt.event.ComponentEvent evt) {                                      
         ajustarFundo();
