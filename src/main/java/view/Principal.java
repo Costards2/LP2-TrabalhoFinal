@@ -32,7 +32,7 @@ public class Principal extends javax.swing.JFrame {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jRadioButtonMenuItem1 = new javax.swing.JRadioButtonMenuItem();
@@ -74,33 +74,57 @@ public class Principal extends javax.swing.JFrame {
 
         btCadastroCliente.setMnemonic('o');
         btCadastroCliente.setText("Cliente");
-        btCadastroCliente.addActionListener(this::btCadastroClienteActionPerformed);
+        btCadastroCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btCadastroClienteActionPerformed(evt);
+            }
+        });
         menuCadastro.add(btCadastroCliente);
 
         btCadastroComida.setMnemonic('s');
         btCadastroComida.setText("Comida");
-        btCadastroComida.addActionListener(this::btCadastroComidaActionPerformed);
+        btCadastroComida.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btCadastroComidaActionPerformed(evt);
+            }
+        });
         menuCadastro.add(btCadastroComida);
 
         btCadastroBebida.setMnemonic('a');
         btCadastroBebida.setText("Bebida");
-        btCadastroBebida.addActionListener(this::btCadastroBebidaActionPerformed);
+        btCadastroBebida.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btCadastroBebidaActionPerformed(evt);
+            }
+        });
         menuCadastro.add(btCadastroBebida);
 
         btCadastroGerente.setMnemonic('x');
         btCadastroGerente.setText("Gerente");
-        btCadastroGerente.addActionListener(this::btCadastroGerenteActionPerformed);
+        btCadastroGerente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btCadastroGerenteActionPerformed(evt);
+            }
+        });
         menuCadastro.add(btCadastroGerente);
 
         menuBar.add(menuCadastro);
 
         menuPagar.setMnemonic('e');
         menuPagar.setText("Pagamento");
-        menuPagar.addActionListener(this::menuPagarActionPerformed);
+        menuPagar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuPagarActionPerformed(evt);
+            }
+        });
 
         btFecharConta.setMnemonic('t');
         btFecharConta.setText("Fechar conta");
-        btFecharConta.addActionListener(this::btFecharContaActionPerformed);
+        btFecharConta.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btFecharContaActionPerformed(evt);
+            }
+        });
         menuPagar.add(btFecharConta);
 
         menuBar.add(menuPagar);
@@ -110,11 +134,19 @@ public class Principal extends javax.swing.JFrame {
 
         btCardapio.setMnemonic('c');
         btCardapio.setText("Cardápio");
-        btCardapio.addActionListener(this::btCardapioActionPerformed);
+        btCardapio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btCardapioActionPerformed(evt);
+            }
+        });
         helpMenu.add(btCardapio);
 
         btMeusPedidos.setText("Meus Pedidos");
-        btMeusPedidos.addActionListener(this::btMeusPedidosActionPerformed);
+        btMeusPedidos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btMeusPedidosActionPerformed(evt);
+            }
+        });
         helpMenu.add(btMeusPedidos);
 
         menuBar.add(helpMenu);
@@ -122,11 +154,19 @@ public class Principal extends javax.swing.JFrame {
         jMenu1.setText("Cozinha");
 
         btPedidosAbertos.setText("Pedidos Abertos");
-        btPedidosAbertos.addActionListener(this::btPedidosAbertosActionPerformed);
+        btPedidosAbertos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btPedidosAbertosActionPerformed(evt);
+            }
+        });
         jMenu1.add(btPedidosAbertos);
 
         btFecharPedido.setText("Fechar Pedido");
-        btFecharPedido.addActionListener(this::btFecharPedidoActionPerformed);
+        btFecharPedido.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btFecharPedidoActionPerformed(evt);
+            }
+        });
         jMenu1.add(btFecharPedido);
 
         menuBar.add(jMenu1);
@@ -145,52 +185,52 @@ public class Principal extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>                          
+    }// </editor-fold>//GEN-END:initComponents
 
-    private void btCadastroClienteActionPerformed(java.awt.event.ActionEvent evt) {                                                  
+    private void btCadastroClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroClienteActionPerformed
         CadastroCliente tela1 = new CadastroCliente(); 
         tela1.setVisible(true);
-    }                                                 
+    }//GEN-LAST:event_btCadastroClienteActionPerformed
 
-    private void btCadastroComidaActionPerformed(java.awt.event.ActionEvent evt) {                                                 
+    private void btCadastroComidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroComidaActionPerformed
         CadastroComida tela2 = new CadastroComida(this.sistemaRestaurante);
         tela2.setVisible(true);
-    }                                                
+    }//GEN-LAST:event_btCadastroComidaActionPerformed
 
-    private void btCadastroBebidaActionPerformed(java.awt.event.ActionEvent evt) {                                                 
+    private void btCadastroBebidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroBebidaActionPerformed
         CadastroBebida tela3 = new CadastroBebida(this.sistemaRestaurante);
         tela3.setVisible(true);
-    }                                                
+    }//GEN-LAST:event_btCadastroBebidaActionPerformed
 
-    private void btCadastroGerenteActionPerformed(java.awt.event.ActionEvent evt) {                                                  
+    private void btCadastroGerenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroGerenteActionPerformed
         CadastroGerente tela4 = new CadastroGerente(this.sistemaRestaurante);
         tela4.setVisible(true);
-    }                                                 
+    }//GEN-LAST:event_btCadastroGerenteActionPerformed
 
-    private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {                                              
+    private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharContaActionPerformed
         // Injetando a instância do restaurante para a tela de pagamento
         //Pagamento tela5 = new Pagamento(this.sistemaRestaurante);
         //tela5.setVisible(true); 
-    }                                             
+    }//GEN-LAST:event_btFecharContaActionPerformed
 
-    private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCardapioActionPerformed
         ViewCardapio telaCardapio = new ViewCardapio(this.sistemaRestaurante);
         telaCardapio.setVisible(true);
-    }                                          
+    }//GEN-LAST:event_btCardapioActionPerformed
 
-    private void menuPagarActionPerformed(java.awt.event.ActionEvent evt) {                                          
-    }                                         
+    private void menuPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuPagarActionPerformed
+    }//GEN-LAST:event_menuPagarActionPerformed
 
-    private void btMeusPedidosActionPerformed(java.awt.event.ActionEvent evt) {                                              
-    }                                             
+    private void btMeusPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btMeusPedidosActionPerformed
+    }//GEN-LAST:event_btMeusPedidosActionPerformed
 
-    private void btPedidosAbertosActionPerformed(java.awt.event.ActionEvent evt) {                                                 
-    }                                                
+    private void btPedidosAbertosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPedidosAbertosActionPerformed
+    }//GEN-LAST:event_btPedidosAbertosActionPerformed
 
-    private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {                                               
-    }                                              
+    private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharPedidoActionPerformed
+    }//GEN-LAST:event_btFecharPedidoActionPerformed
 
-    private void desktopPaneComponentResized(java.awt.event.ComponentEvent evt) {                                             
+    private void desktopPaneComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_desktopPaneComponentResized
         ImageIcon referencia = new ImageIcon("src/main/java/view/Images/background.png");
         lblFundo.setBounds(0, 0, desktopPane.getWidth(), desktopPane.getHeight());
 
@@ -215,7 +255,7 @@ public class Principal extends javax.swing.JFrame {
             lblFundo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
             lblFundo.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
         }
-    }                                            
+    }//GEN-LAST:event_desktopPaneComponentResized
 
     public static void main(String args[]) {
         try {
@@ -236,7 +276,7 @@ public class Principal extends javax.swing.JFrame {
         });
     }
 
-    // Variables declaration - do not modify                     
+    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem btCadastroBebida;
     private javax.swing.JMenuItem btCadastroCliente;
     private javax.swing.JMenuItem btCadastroComida;
@@ -255,6 +295,5 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JMenu menuCadastro;
     private javax.swing.JMenu menuPagar;
-    // End of variables declaration                     
+    // End of variables declaration//GEN-END:variables
 }
-
