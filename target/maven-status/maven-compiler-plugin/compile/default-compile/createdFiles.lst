@@ -1,6 +1,8 @@
 view/ViewCardapio$1.class
-view/GerenciarProduto$2.class
-view/GerenciarProduto$4.class
+view/Principal$1.class
 view/ViewCardapio$3.class
 view/ViewCardapio$2.class
-view/GerenciarProduto$3.class
+view/Principal$2.class
+view/Principal.class
+view/GerenciarProduto$1.class
+view/ViewCardapio.class

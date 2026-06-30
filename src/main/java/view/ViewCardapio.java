@@ -5,7 +5,7 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  * Tela de visualização do cardápio e realização de pedidos.
- * * @author costard
+ * @author costard
  */
 public class ViewCardapio extends javax.swing.JFrame {
     
@@ -25,7 +25,12 @@ public class ViewCardapio extends javax.swing.JFrame {
     public ViewCardapio(model.Restaurante restaurante) {
         initComponents();
         this.restaurante = restaurante;
-        setLocationRelativeTo(null); // Centraliza a janela
+        
+        // Padronização de tamanho e posicionamento idêntica às outras telas
+        this.setSize(1324, 824);              
+        this.setResizable(false);            
+        this.setLocationRelativeTo(null); 
+        
         configurarPropriedadesTabelas();
         carregarDadosCardapio();
     }
