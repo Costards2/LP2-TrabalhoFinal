@@ -1,130 +1,225 @@
-package model; 
+package model;
 
 import java.util.ArrayList;
 
 /**
- * @author mirella
+ * Classe responsável por gerenciar o restaurante.
+ *
+ * @author Costard
  */
 public class Restaurante {
+
     private Gerente gerente;
     private Cozinha cozinha;
-    private ArrayList<ItemCardapio> cardapio = new ArrayList<ItemCardapio>();
-    private ArrayList<Mesa> mesas = new ArrayList<Mesa>();
-    private ArrayList<Cliente> clientesAtivos = new ArrayList<Cliente>(); // Adicionado para gerenciar os clientes na memória!
+
+    private ArrayList<ItemCardapio> cardapio;
+    private ArrayList<ItemComida> comidas;
+    private ArrayList<ItemBebida> bebidas;
+    private ArrayList<Mesa> mesas;
+    private ArrayList<Cliente> clientesAtivos;
 
     public Restaurante(Gerente gerente, Cozinha cozinha) {
         this.gerente = gerente;
         this.cozinha = cozinha;
-        
-        // Dica: Já podemos deixar as mesas criadas automaticamente (ex: 10 mesas fixas)
+
+        cardapio = new ArrayList<>();
+        comidas = new ArrayList<>();
+        bebidas = new ArrayList<>();
+        mesas = new ArrayList<>();
+        clientesAtivos = new ArrayList<>();
+
+        // Cria automaticamente 10 mesas
         for (int i = 1; i <= 10; i++) {
             Mesa mesa = new Mesa();
             mesa.setId(i);
-            this.mesas.add(mesa);
+            mesas.add(mesa);
         }
     }
+
+    /* =========================
+       CARDÁPIO
+       ========================= */
 
     public void cadastrarItemCardapio(ItemCardapio item) {
-        if(item == null) {
-            return;
-        }
-        cardapio.add(item);
-    }
-
-    public void alterarNomeItemCardapio(String nome, ItemCardapio item) {
-        for(ItemCardapio itemCardapio : cardapio) {
-            if(itemCardapio.getNome().equals(nome)){
-                itemCardapio.setNome(item.getNome());
-                itemCardapio.atualizarPreco(item.getPreco());
-                
-                if(itemCardapio instanceof ItemBebida && item instanceof ItemBebida) {
-                    ItemBebida itemBebida = (ItemBebida) itemCardapio;
-                    ItemBebida novoItemBebida = (ItemBebida) item;        
-                    itemBebida.atualizarFornecedor(novoItemBebida.getFornecedor());
-                } else if (itemCardapio instanceof ItemComida && item instanceof ItemComida) {
-                    ItemComida comidaCardapio = (ItemComida) itemCardapio;
-                    ItemComida comidaNova = (ItemComida) item;
-                    comidaCardapio.atualizarDescricao(comidaNova.getDescricao());
-                    comidaCardapio.atualizarIngredientes(comidaNova.getIngredientes());
-                }
-            }
+        if (item != null) {
+            cardapio.add(item);
         }
     }
 
-    public void alterarNomeItemCardapio(String nomeAntigo, String nomeNovo) {
-        for(ItemCardapio item : cardapio) {
-            if(item.getNome().equals(nomeAntigo)){
-                item.setNome(nomeNovo);
-            }
+    public void cadastrarItemComida(ItemComida item) {
+        if (item != null) {
+            comidas.add(item);
+            cardapio.add(item);
         }
     }
 
-    public void alterarPrecoItemCardapio(String nome, float precoNovo) {
-        for(ItemCardapio item : cardapio) {
-            if(item.getNome().equals(nome)){
-                item.atualizarPreco(precoNovo);
-            }
+    public void cadastrarItemBebida(ItemBebida item) {
+        if (item != null) {
+            bebidas.add(item);
+            cardapio.add(item);
         }
     }
 
-    public void alterarFornecedorItemCardapio(String nome, String fornecedorNovo) {
-        for(ItemCardapio item : cardapio) {
-            if(item.getNome().equals(nome) && item instanceof ItemBebida){ // Proteção instanceof
-                ((ItemBebida) item).atualizarFornecedor(fornecedorNovo);
-            }
-        }
-    }        
-
-    public void alterarDescricaoItemCardapio(String nome, String descricaoNovo) {
-        for(ItemCardapio item : cardapio) {
-            if(item.getNome().equals(nome) && item instanceof ItemComida){ // Proteção instanceof
-                ((ItemComida) item).atualizarDescricao(descricaoNovo);
-            }
-        }
-    }
-
-    public void alterarIngredientesItemCardapio(String nome, String ingredientesNovo) {
-        for(ItemCardapio item : cardapio) {
-            if(item.getNome().equals(nome) && item instanceof ItemComida){ // Proteção instanceof
-                ((ItemComida) item).atualizarIngredientes(ingredientesNovo);
-            }
-        }
-    }
-
-    public void removerItemCardapio(String nome) {
-        for(int i = 0; i < cardapio.size(); i++) {
-            if(nome.equals(cardapio.get(i).getNome())) {
-                cardapio.remove(i);
-                break;
-            }
-        } 
-    }
-
-    public ItemCardapio consultarItemCardapio(String nome) { 
-        for(ItemCardapio item : cardapio) {
-            if(item.getNome().equals(nome)){
+    public ItemCardapio consultarItemCardapio(String nome) {
+        for (ItemCardapio item : cardapio) {
+            if (item.getNome().equals(nome)) {
                 return item;
             }
         }
         return null;
     }
 
-    // Gerenciamento de Clientes Ativos na Memória
-    public void adicionarCliente(Cliente c) {
-        this.clientesAtivos.add(c);
+    public void removerItemCardapio(String nome) {
+        for (int i = 0; i < cardapio.size(); i++) {
+            if (cardapio.get(i).getNome().equals(nome)) {
+                cardapio.remove(i);
+                return;
+            }
+        }
+    }
+
+    /* =========================
+       ALTERAÇÕES
+       ========================= */
+
+    public void alterarNomeItemCardapio(String nomeAntigo, String nomeNovo) {
+        ItemCardapio item = consultarItemCardapio(nomeAntigo);
+
+        if (item != null) {
+            item.setNome(nomeNovo);
+        }
+    }
+
+    public void alterarPrecoItemCardapio(String nome, float precoNovo) {
+        ItemCardapio item = consultarItemCardapio(nome);
+
+        if (item != null) {
+            item.atualizarPreco(precoNovo);
+        }
+    }
+
+    public void alterarFornecedorItemCardapio(String nome, String fornecedorNovo) {
+        ItemCardapio item = consultarItemCardapio(nome);
+
+        if (item instanceof ItemBebida) {
+            ((ItemBebida) item).atualizarFornecedor(fornecedorNovo);
+        }
+    }
+
+    public void alterarDescricaoItemCardapio(String nome, String descricaoNova) {
+        ItemCardapio item = consultarItemCardapio(nome);
+
+        if (item instanceof ItemComida) {
+            ((ItemComida) item).atualizarDescricao(descricaoNova);
+        }
+    }
+
+    public void alterarIngredientesItemCardapio(String nome, String ingredientesNovos) {
+        ItemCardapio item = consultarItemCardapio(nome);
+
+        if (item instanceof ItemComida) {
+            ((ItemComida) item).atualizarIngredientes(ingredientesNovos);
+        }
+    }
+
+    /**
+     * Atualiza todas as informações de um item.
+     */
+    public void alterarItemCardapio(String nome, ItemCardapio novoItem) {
+
+        ItemCardapio item = consultarItemCardapio(nome);
+
+        if (item == null || novoItem == null) {
+            return;
+        }
+
+        item.setNome(novoItem.getNome());
+        item.atualizarPreco(novoItem.getPreco());
+
+        if (item instanceof ItemBebida && novoItem instanceof ItemBebida) {
+
+            ItemBebida bebidaAtual = (ItemBebida) item;
+            ItemBebida bebidaNova = (ItemBebida) novoItem;
+
+            bebidaAtual.atualizarFornecedor(bebidaNova.getFornecedor());
+
+        } else if (item instanceof ItemComida && novoItem instanceof ItemComida) {
+
+            ItemComida comidaAtual = (ItemComida) item;
+            ItemComida comidaNova = (ItemComida) novoItem;
+
+            comidaAtual.atualizarDescricao(comidaNova.getDescricao());
+            comidaAtual.atualizarIngredientes(comidaNova.getIngredientes());
+        }
+    }
+
+    /* =========================
+       CLIENTES
+       ========================= */
+
+    public void adicionarCliente(Cliente cliente) {
+        if (cliente != null) {
+            clientesAtivos.add(cliente);
+        }
+    }
+
+    /* =========================
+       GETTERS E SETTERS
+       ========================= */
+
+    public Gerente getGerente() {
+        return gerente;
+    }
+
+    public void setGerente(Gerente gerente) {
+        this.gerente = gerente;
+    }
+
+    public Cozinha getCozinha() {
+        return cozinha;
+    }
+
+    public void setCozinha(Cozinha cozinha) {
+        this.cozinha = cozinha;
+    }
+
+    public ArrayList<ItemCardapio> getCardapio() {
+        return cardapio;
+    }
+
+    public void setCardapio(ArrayList<ItemCardapio> cardapio) {
+        this.cardapio = cardapio;
+    }
+
+    public ArrayList<ItemComida> getComidas() {
+        return comidas;
+    }
+
+    public void setComidas(ArrayList<ItemComida> comidas) {
+        this.comidas = comidas;
+    }
+
+    public ArrayList<ItemBebida> getBebidas() {
+        return bebidas;
+    }
+
+    public void setBebidas(ArrayList<ItemBebida> bebidas) {
+        this.bebidas = bebidas;
+    }
+
+    public ArrayList<Mesa> getMesas() {
+        return mesas;
+    }
+
+    public void setMesas(ArrayList<Mesa> mesas) {
+        this.mesas = mesas;
     }
 
     public ArrayList<Cliente> getClientesAtivos() {
-        return this.clientesAtivos;
+        return clientesAtivos;
     }
 
-    // Getters e Setters padrão
-    public Gerente getGerente() { return gerente; }
-    public void setGerente(Gerente gerente) { this.gerente = gerente; }
-    public Cozinha getCozinha() { return cozinha; }
-    public void setCozinha(Cozinha cozinha) { this.cozinha = cozinha; }
-    public ArrayList<ItemCardapio> getCardapio() { return cardapio; }
-    public void setCardapio(ArrayList<ItemCardapio> cardapio) { this.cardapio = cardapio; }
-    public ArrayList<Mesa> getMesas() { return mesas; }
-    public void setMesas(ArrayList<Mesa> mesas) { this.mesas = mesas; }
+    public void setClientesAtivos(ArrayList<Cliente> clientesAtivos) {
+        this.clientesAtivos = clientesAtivos;
+    }
 }

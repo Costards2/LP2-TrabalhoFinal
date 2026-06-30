@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
 
 import java.awt.Image;
@@ -22,6 +18,11 @@ public class Pagamento extends javax.swing.JFrame {
      */
     public Pagamento() {
         initComponents();
+        
+        this.setSize(1324, 824);              
+        this.setResizable(false);            
+        this.setLocationRelativeTo(null);
+        
         ajustarFundo();
     }
     
