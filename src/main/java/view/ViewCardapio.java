@@ -4,7 +4,8 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * @author costard
+ * Tela de visualização do cardápio e realização de pedidos.
+ * * @author costard
  */
 public class ViewCardapio extends javax.swing.JFrame {
     
@@ -18,12 +19,25 @@ public class ViewCardapio extends javax.swing.JFrame {
      */
     public ViewCardapio() {
         initComponents();
+        configurarPropriedadesTabelas();
     }
     
     public ViewCardapio(model.Restaurante restaurante) {
         initComponents();
         this.restaurante = restaurante;
+        setLocationRelativeTo(null); // Centraliza a janela
+        configurarPropriedadesTabelas();
         carregarDadosCardapio();
+    }
+
+    /**
+     * Configurações adicionais das tabelas que não são cobertas pelo editor do NetBeans.
+     * Desabilita a reordenação (arrastar) de colunas de todas as tabelas.
+     */
+    private void configurarPropriedadesTabelas() {
+        jTable2.getTableHeader().setReorderingAllowed(false); // Tabela Comidas
+        jTable3.getTableHeader().setReorderingAllowed(false); // Tabela Bebidas
+        jTable5.getTableHeader().setReorderingAllowed(false); // Tabela Carrinho
     }
 
     private void carregarDadosCardapio() {
@@ -206,46 +220,69 @@ public class ViewCardapio extends javax.swing.JFrame {
         jButton2.setBounds(12, 670, 1264, 34);
 
         pack();
-    }// </editor-fold>                        
+    }// </editor-fold>                          
 
+    /**
+     * Adiciona todos os itens selecionados nas tabelas de Comidas e Bebidas ao carrinho.
+     * Suporta a seleção múltipla de linhas mantendo a quantidade definida no Spinner para cada um.
+     */
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
-        int linhaComida = jTable2.getSelectedRow();
-        int linhaBebida = jTable3.getSelectedRow();
+        int[] linhasComidas = jTable2.getSelectedRows();
+        int[] linhasBebidas = jTable3.getSelectedRows();
         
-        String nome = "";
-        double precoUnitario = 0.0;
-        int quantidade = (int) jSpinner1.getValue();
-
-        if (linhaComida != -1) {
-            nome = jTable2.getValueAt(linhaComida, 0).toString();
-            precoUnitario = Double.parseDouble(jTable2.getValueAt(linhaComida, 3).toString().replace("R$", "").replace(",", ".").trim());
-            jTable2.clearSelection();
-        } else if (linhaBebida != -1) {
-            nome = jTable3.getValueAt(linhaBebida, 0).toString();
-            precoUnitario = Double.parseDouble(jTable3.getValueAt(linhaBebida, 2).toString().replace("R$", "").replace(",", ".").trim());
-            jTable3.clearSelection();
-        } else {
-            JOptionPane.showMessageDialog(this, "Por favor, selecione uma comida ou uma bebida para adicionar ao carrinho!");
+        // Verifica se há pelo menos um item selecionado em qualquer uma das tabelas
+        if (linhasComidas.length == 0 && linhasBebidas.length == 0) {
+            JOptionPane.showMessageDialog(this, "Por favor, selecione ao menos uma comida ou bebida para adicionar ao carrinho!", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        double precoTotalItem = precoUnitario * quantidade;
-        
+        int quantidade = (int) jSpinner1.getValue();
         DefaultTableModel carrinhoModel = (DefaultTableModel) jTable5.getModel();
-        carrinhoModel.addRow(new Object[]{nome, String.format("R$ %.2f", precoUnitario), quantidade, String.format("R$ %.2f", precoTotalItem)});
-        
-        valorTotalPedido += precoTotalItem;
+
+        // 1. Processa todas as comidas selecionadas
+        for (int linha : linhasComidas) {
+            String nomeComida = jTable2.getValueAt(linha, 0).toString();
+            double precoUnitComida = Double.parseDouble(jTable2.getValueAt(linha, 3).toString().replace("R$", "").replace(",", ".").trim());
+            double precoTotalComida = precoUnitComida * quantidade;
+
+            carrinhoModel.addRow(new Object[]{
+                nomeComida, 
+                String.format("R$ %.2f", precoUnitComida), 
+                quantidade, 
+                String.format("R$ %.2f", precoTotalComida)
+            });
+            valorTotalPedido += precoTotalComida;
+        }
+
+        // 2. Processa todas as bebidas selecionadas
+        for (int linha : linhasBebidas) {
+            String nomeBebida = jTable3.getValueAt(linha, 0).toString();
+            double precoUnitBebida = Double.parseDouble(jTable3.getValueAt(linha, 2).toString().replace("R$", "").replace(",", ".").trim());
+            double precoTotalBebida = precoUnitBebida * quantidade;
+
+            carrinhoModel.addRow(new Object[]{
+                nomeBebida, 
+                String.format("R$ %.2f", precoUnitBebida), 
+                quantidade, 
+                String.format("R$ %.2f", precoTotalBebida)
+            });
+            valorTotalPedido += precoTotalBebida;
+        }
+
+        // Atualiza o visor do valor total e limpa as seleções das tabelas de origem
         jLabel3.setText(String.format("Total Pedido: R$ %.2f", valorTotalPedido));
-        jSpinner1.setValue(1);
+        jTable2.clearSelection();
+        jTable3.clearSelection();
+        jSpinner1.setValue(1); // Reseta o contador para o padrão de 1 item
     }                                        
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {                                         
         if (jTable5.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(this, "Seu carrinho está vazio!");
+            JOptionPane.showMessageDialog(this, "Seu carrinho está vazio!", "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
         
-        JOptionPane.showMessageDialog(this, "Pedido enviado para a cozinha com sucesso!");
+        JOptionPane.showMessageDialog(this, "Pedido enviado para a cozinha com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
         
         DefaultTableModel carrinhoModel = (DefaultTableModel) jTable5.getModel();
         carrinhoModel.setRowCount(0);
