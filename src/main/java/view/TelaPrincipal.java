@@ -4,26 +4,28 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 
 /**
- * @author Costard
+ * @author napol
  */
-public class Principal extends javax.swing.JFrame {
+public class TelaPrincipal extends javax.swing.JFrame {
 
     private model.Cozinha cozinhaCentral;
     private model.Gerente gerenteSistema;
     private model.Restaurante sistemaRestaurante;
 
-    public Principal() {
+    public TelaPrincipal() {
         initComponents();
         
-        this.setSize(900, 600);            
-        this.setResizable(false);           
-        this.setLocationRelativeTo(null);   
+        // Configurações da janela
+        this.setSize(900, 600);
+        this.setResizable(false);
+        this.setLocationRelativeTo(null);
         
+        // Inicialização do sistema
         cozinhaCentral = new model.Cozinha();
         gerenteSistema = new model.Gerente("Admin", "000.000.000-00", "admin@restaurante.com", "123");
         sistemaRestaurante = new model.Restaurante(gerenteSistema, cozinhaCentral);
         
-        // Inicializa o fundo garantindo que o label exista
+        // Inicializa o fundo
         ajustarFundo();
     }
 
@@ -32,7 +34,7 @@ public class Principal extends javax.swing.JFrame {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
     private void initComponents() {
 
         desktopPane = new javax.swing.JDesktopPane();
@@ -110,7 +112,7 @@ public class Principal extends javax.swing.JFrame {
         layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(desktopPane));
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }// </editor-fold>                        
 
     private void btCadastroClienteActionPerformed(java.awt.event.ActionEvent evt) {
         new CadastroCliente().setVisible(true);
@@ -128,10 +130,14 @@ public class Principal extends javax.swing.JFrame {
         new CadastroGerente(this.sistemaRestaurante).setVisible(true);
     }
 
-    private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {}
+    private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {
+        new Pagamento().setVisible(true);
+    }
+
     private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {
         new ViewCardapio(this.sistemaRestaurante).setVisible(true);
     }
+
     private void btMeusPedidosActionPerformed(java.awt.event.ActionEvent evt) {}
     private void btPedidosAbertosActionPerformed(java.awt.event.ActionEvent evt) {}
     private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {}
@@ -149,15 +155,27 @@ public class Principal extends javax.swing.JFrame {
             Image fundoRedimensionado = referencia.getImage().getScaledInstance(larguraPainel, alturaPainel, Image.SCALE_SMOOTH);
             lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
             lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
+            // Garante que o fundo fique sempre atrás dos outros componentes
             desktopPane.setComponentZOrder(lblFundo, desktopPane.getComponentCount() - 1);
         }
     }
 
     public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(() -> new Principal().setVisible(true));
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Windows".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(TelaPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+
+        java.awt.EventQueue.invokeLater(() -> new TelaPrincipal().setVisible(true));
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration
     private javax.swing.JMenuItem btCadastroBebida;
     private javax.swing.JMenuItem btCadastroCliente;
     private javax.swing.JMenuItem btCadastroComida;
@@ -174,5 +192,5 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JMenu menuCadastro;
     private javax.swing.JMenu menuPagar;
-    // End of variables declaration//GEN-END:variables
+    // End of variables declaration
 }
