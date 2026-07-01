@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\view\TelaConta.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\model\Mesa.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\model\Cliente.java
@@ -8,6 +7,7 @@ C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\model\PedidoCliente.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\view\CadastroBebida.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\view\CadastroGerente.java
+C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\view\Principal.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\model\ItemPedido.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\model\Cozinha.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\model\Conta.java
@@ -19,26 +19,3 @@ C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\view\Pagamento.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\view\TelaPrincipal.java
 C:\Users\Pichau\Desktop\Bruno\Educação\UNEB I Graduação\3_Semestre\Linguagem_de_Programacao_2\Unidade_3\LP2-TrabalhoFinal\src\main\java\model\ItemCardapio.java
-=======
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/CadastroGerente.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/Cozinha.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/TelaConta.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/Pagamento.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/GerenciarProduto.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/TelaPrincipal.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/ItemPedido.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/Gerente.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/Mesa.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/CadastroComida.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/Conta.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/ItemCardapio.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/PedidoCliente.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/ItemComida.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/CadastroCliente.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/CadastroBebida.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/Cliente.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/ViewCardapio.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/view/Principal.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/ItemBebida.java
-/home/assustado/projects/codigos-aulas/lp2/LP2-TrabalhoFinal/src/main/java/model/Restaurante.java
->>>>>>> Guilherme
