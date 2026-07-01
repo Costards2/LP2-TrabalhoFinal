@@ -116,8 +116,8 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setSize(new java.awt.Dimension(1324, 824));
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setSize(new java.awt.Dimension(1280, 720));
         getContentPane().setLayout(null);
 
         jLabel1.setFont(new java.awt.Font("Liberation Sans", 0, 36)); // NOI18N
@@ -148,15 +148,7 @@ public class ViewCardapio extends javax.swing.JFrame {
             new String [] {
                 "Nome", "Descrição", "Ingredientes", "Preço"
             }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+        ));
         jScrollPane1.setViewportView(jTable2);
 
         getContentPane().add(jScrollPane1);
@@ -172,15 +164,7 @@ public class ViewCardapio extends javax.swing.JFrame {
             new String [] {
                 "Nome", "Fornecedor", "Preço"
             }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+        ));
         jScrollPane4.setViewportView(jTable3);
 
         getContentPane().add(jScrollPane4);
@@ -188,23 +172,19 @@ public class ViewCardapio extends javax.swing.JFrame {
 
         jSpinner1.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
         getContentPane().add(jSpinner1);
-        jSpinner1.setBounds(126, 338, 129, 22);
+        jSpinner1.setBounds(130, 340, 129, 22);
 
         jLabel2.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
-        jLabel2.setText("Cliente:");
+        jLabel2.setText("Cliente");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(680, 340, 80, 24);
+        jLabel2.setBounds(660, 340, 114, 24);
 
         jButton1.setBackground(new java.awt.Color(51, 255, 255));
         jButton1.setFont(new java.awt.Font("Liberation Sans", 1, 15)); // NOI18N
         jButton1.setText("Adicionar ao pedido");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
-            }
-        });
+        jButton1.addActionListener(this::jButton1ActionPerformed);
         getContentPane().add(jButton1);
-        jButton1.setBounds(275, 340, 230, 24);
+        jButton1.setBounds(270, 340, 230, 20);
 
         jTable4.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -224,7 +204,7 @@ public class ViewCardapio extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel6.setText(" ");
+        jLabel6.setText("Meu carrinho");
         getContentPane().add(jLabel6);
         jLabel6.setBounds(0, 0, 0, 0);
 
@@ -236,20 +216,15 @@ public class ViewCardapio extends javax.swing.JFrame {
 
         jTable5.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
                 "Item", "Preço unitário", "Quantidade", "Preço total"
             }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+        ));
         jScrollPane6.setViewportView(jTable5);
 
         getContentPane().add(jScrollPane6);
@@ -259,32 +234,24 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Total: R$ 0,00");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(10, 630, 1270, 32);
+        jLabel3.setBounds(560, 630, 160, 32);
 
         jButton2.setBackground(new java.awt.Color(51, 255, 51));
         jButton2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jButton2.setText("Fazer pedido");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
-            }
-        });
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         getContentPane().add(jButton2);
-        jButton2.setBounds(10, 680, 1270, 39);
+        jButton2.setBounds(520, 670, 240, 39);
 
         jLabel8.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel8.setText("Quantidade:");
         getContentPane().add(jLabel8);
-        jLabel8.setBounds(10, 340, 114, 24);
+        jLabel8.setBounds(20, 340, 114, 24);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jComboBox1ActionPerformed(evt);
-            }
-        });
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
         getContentPane().add(jComboBox1);
-        jComboBox1.setBounds(760, 340, 230, 24);
+        jComboBox1.setBounds(770, 340, 230, 22);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents

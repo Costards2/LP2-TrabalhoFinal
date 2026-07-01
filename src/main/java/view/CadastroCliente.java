@@ -3,6 +3,7 @@ package view;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -45,6 +46,7 @@ public class CadastroCliente extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
         titulo = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
         titulo1 = new javax.swing.JLabel();
@@ -53,6 +55,9 @@ public class CadastroCliente extends javax.swing.JFrame {
         txtEmail = new javax.swing.JTextField();
         titulo3 = new javax.swing.JLabel();
         btSalvar = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+
+        jLabel1.setText("jLabel1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(700, 400));
@@ -63,42 +68,57 @@ public class CadastroCliente extends javax.swing.JFrame {
         });
         getContentPane().setLayout(null);
 
-        titulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); 
+        titulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo.setText("Cadastro do Cliente");
+        titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo);
         titulo.setBounds(250, 90, 197, 32);
 
+        txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome);
         txtNome.setBounds(260, 140, 230, 20);
 
-        titulo1.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); 
+        titulo1.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo1.setText("Nome:");
+        titulo1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo1);
         titulo1.setBounds(180, 140, 50, 24);
 
+        txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtCpf.addActionListener(this::txtCpfActionPerformed);
         getContentPane().add(txtCpf);
         txtCpf.setBounds(260, 200, 230, 21);
 
-        titulo2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); 
+        titulo2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo2.setText("CPF:");
+        titulo2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo2);
         titulo2.setBounds(180, 200, 40, 24);
 
+        txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtEmail.addActionListener(this::txtEmailActionPerformed);
         getContentPane().add(txtEmail);
         txtEmail.setBounds(260, 270, 230, 21);
 
-        titulo3.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); 
+        titulo3.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
+        titulo3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo3.setText("Email:");
+        titulo3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo3);
         titulo3.setBounds(180, 270, 49, 24);
 
         btSalvar.setBackground(new java.awt.Color(51, 51, 51));
-        btSalvar.setForeground(new java.awt.Color(255, 255, 255));
         btSalvar.setText("Salvar");
+        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
         btSalvar.setBounds(290, 330, 90, 30);
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(330, 50, 0, 0);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -174,6 +194,8 @@ public class CadastroCliente extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btSalvar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel titulo;
     private javax.swing.JLabel titulo1;
     private javax.swing.JLabel titulo2;
@@ -182,4 +204,16 @@ public class CadastroCliente extends javax.swing.JFrame {
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtNome;
     // End of variables declaration//GEN-END:variables
+
+    private void txtNomeActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtCpfActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtEmailActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
