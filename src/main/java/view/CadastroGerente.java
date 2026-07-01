@@ -1,8 +1,8 @@
 package view;
 
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -18,29 +18,19 @@ public class CadastroGerente extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroGerente.class.getName());
     private javax.swing.JLabel lblLogo;
-    private javax.swing.JLabel lblFundo;
     private Restaurante restaurante;
 
     public CadastroGerente(Restaurante restaurante) {
         initComponents();
-        
-        this.setSize(900, 600);            
+                 
         this.setResizable(false);           
         this.setLocationRelativeTo(null);
         
         this.restaurante = restaurante;
         
-        setupBackgroundAndLogo();
-    }
-
-    private void setupBackgroundAndLogo() {
-        lblFundo = new javax.swing.JLabel();
-        getContentPane().add(lblFundo);
-        lblFundo.setBounds(0, 0, getWidth(), getHeight());
-        
-        ajustarFundo();
         criarLogo();
     }
+
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -58,56 +48,55 @@ public class CadastroGerente extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        addComponentListener(new java.awt.event.ComponentAdapter() {
-            public void componentResized(java.awt.event.ComponentEvent evt) {
-                formComponentResized(evt);
-            }
-        });
+        setMaximumSize(new java.awt.Dimension(700, 400));
+        setMinimumSize(new java.awt.Dimension(700, 400));
         getContentPane().setLayout(null);
 
-        jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24));
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         jLabel1.setText("Cadastrar Gerente");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(550, 150, 200, 30);
+        jLabel1.setBounds(250, 90, 182, 27);
 
         btSalvar.setText("Salvar");
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(600, 400, 100, 30);
+        btSalvar.setBounds(290, 310, 76, 27);
 
-        jLabel5.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel5.setText("Nome:");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(450, 220, 50, 20);
+        jLabel5.setBounds(210, 140, 50, 16);
+
+        txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome);
-        txtNome.setBounds(550, 220, 250, 30);
+        txtNome.setBounds(260, 140, 210, 20);
 
+        txtCpf.addActionListener(this::txtCpfActionPerformed);
         getContentPane().add(txtCpf);
-        txtCpf.setBounds(550, 260, 250, 30);
+        txtCpf.setBounds(260, 180, 210, 20);
 
-        jLabel6.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel6.setText("CPF:");
         getContentPane().add(jLabel6);
-        jLabel6.setBounds(450, 260, 50, 20);
-        getContentPane().add(txtEmail);
-        txtEmail.setBounds(550, 300, 250, 30);
+        jLabel6.setBounds(210, 180, 75, 20);
 
-        jLabel7.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
+        txtEmail.addActionListener(this::txtEmailActionPerformed);
+        getContentPane().add(txtEmail);
+        txtEmail.setBounds(260, 220, 210, 20);
+
+        jLabel7.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel7.setText("Email:");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(450, 300, 50, 20);
-        getContentPane().add(txtSenha);
-        txtSenha.setBounds(550, 340, 250, 30);
+        jLabel7.setBounds(210, 220, 75, 20);
 
-        jLabel8.setFont(new java.awt.Font("Tw Cen MT", 0, 14));
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
+        txtSenha.addActionListener(this::txtSenhaActionPerformed);
+        getContentPane().add(txtSenha);
+        txtSenha.setBounds(260, 260, 210, 20);
+
+        jLabel8.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel8.setText("Senha:");
         getContentPane().add(jLabel8);
-        jLabel8.setBounds(450, 340, 50, 20);
+        jLabel8.setBounds(210, 260, 75, 16);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -135,28 +124,8 @@ public class CadastroGerente extends javax.swing.JFrame {
         this.dispose(); 
     }                                        
 
-    private void formComponentResized(java.awt.event.ComponentEvent evt) {
-        ajustarFundo();
-        if (lblLogo != null) {
-            int x = (getContentPane().getWidth() - lblLogo.getWidth()) / 2;
-            lblLogo.setLocation(x, 2);
-            getContentPane().setComponentZOrder(lblLogo, 0);
-        }
-    }
 
-    private void ajustarFundo() {
-        if (lblFundo == null) return;
-        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
-        int larguraP = getContentPane().getWidth();
-        int alturaP = getContentPane().getHeight();
-        if (larguraP > 0 && alturaP > 0) {
-            Image img = referencia.getImage().getScaledInstance(larguraP, alturaP, Image.SCALE_SMOOTH);
-            lblFundo.setIcon(new ImageIcon(img));
-            lblFundo.setBounds(0, 0, larguraP, alturaP);
-            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
-        }
-    }
-    
+   
     private void criarLogo() {
         ImageIcon ref = new ImageIcon("src/main/java/view/Images/logo_sembck.png");
         int w = 120;
@@ -184,4 +153,20 @@ public class CadastroGerente extends javax.swing.JFrame {
     private javax.swing.JTextField txtNome;
     private javax.swing.JTextField txtSenha;
     // End of variables declaration//GEN-END:variables
+
+    private void txtNomeActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtCpfActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtEmailActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void txtSenhaActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
