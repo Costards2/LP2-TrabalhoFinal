@@ -28,7 +28,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         initComponents();
         this.restaurante = restaurante;
         
-        this.setSize(1324, 824);            
+        this.setSize(1295, 750);            
         this.setResizable(false);           
         this.setLocationRelativeTo(null); 
         
@@ -116,7 +116,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setSize(new java.awt.Dimension(1280, 720));
         getContentPane().setLayout(null);
 
@@ -152,7 +152,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable2);
 
         getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(10, 100, 620, 222);
+        jScrollPane1.setBounds(10, 100, 610, 222);
 
         jTable3.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -168,7 +168,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         jScrollPane4.setViewportView(jTable3);
 
         getContentPane().add(jScrollPane4);
-        jScrollPane4.setBounds(660, 100, 620, 222);
+        jScrollPane4.setBounds(660, 100, 610, 222);
 
         jSpinner1.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
         getContentPane().add(jSpinner1);
@@ -228,20 +228,20 @@ public class ViewCardapio extends javax.swing.JFrame {
         jScrollPane6.setViewportView(jTable5);
 
         getContentPane().add(jScrollPane6);
-        jScrollPane6.setBounds(10, 410, 1270, 210);
+        jScrollPane6.setBounds(10, 410, 1260, 200);
 
         jLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Total: R$ 0,00");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(560, 630, 160, 32);
+        jLabel3.setBounds(560, 620, 160, 32);
 
         jButton2.setBackground(new java.awt.Color(51, 255, 51));
         jButton2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jButton2.setText("Fazer pedido");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         getContentPane().add(jButton2);
-        jButton2.setBounds(520, 670, 240, 39);
+        jButton2.setBounds(520, 660, 240, 39);
 
         jLabel8.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel8.setText("Quantidade:");

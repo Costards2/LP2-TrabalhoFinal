@@ -1,4 +1,3 @@
-view\GerenciarProduto$3.class
 view\TelaConta$1.class
 model\Gerente.class
 model\Cozinha.class
@@ -23,7 +22,6 @@ model\ItemCardapio.class
 view\TelaPrincipal.class
 view\GerenciarProduto$2.class
 view\CadastroComida.class
-view\GerenciarProduto$4.class
 view\CadastroCliente.class
 model\Mesa.class
 model\ItemPedido.class

@@ -48,24 +48,23 @@ public class CadastroGerente extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(700, 400));
         setMinimumSize(new java.awt.Dimension(700, 400));
         getContentPane().setLayout(null);
 
         jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         jLabel1.setText("Cadastrar Gerente");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(250, 90, 182, 27);
+        jLabel1.setBounds(250, 90, 182, 32);
 
         btSalvar.setText("Salvar");
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(290, 310, 76, 27);
+        btSalvar.setBounds(290, 310, 72, 23);
 
         jLabel5.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel5.setText("Nome:");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(210, 140, 50, 16);
+        jLabel5.setBounds(210, 140, 50, 19);
 
         txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome);
@@ -96,7 +95,7 @@ public class CadastroGerente extends javax.swing.JFrame {
         jLabel8.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel8.setText("Senha:");
         getContentPane().add(jLabel8);
-        jLabel8.setBounds(210, 260, 75, 16);
+        jLabel8.setBounds(210, 260, 75, 19);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
