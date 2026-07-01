@@ -128,7 +128,7 @@ public class Principal extends javax.swing.JFrame {
 
     private void btCadastroClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroClienteActionPerformed
         // TODO add your handling code here:
-        new CadastroCliente().setVisible(true);
+        new CadastroCliente(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btCadastroClienteActionPerformed
 
     private void btCadastroComidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroComidaActionPerformed

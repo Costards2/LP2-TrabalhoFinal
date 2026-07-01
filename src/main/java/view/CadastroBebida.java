@@ -1,7 +1,11 @@
 package view;
 
+import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import model.Restaurante;
 import model.ItemBebida;
 
@@ -16,12 +20,12 @@ public class CadastroBebida extends javax.swing.JFrame {
     public CadastroBebida(Restaurante restaurante) {
         initComponents();
         
-          this.setSize(900,600);
         this.setResizable(false);
         this.setLocationRelativeTo(null);    
         
-        ajustarFundo();
         this.restaurante = restaurante;
+        
+        criarLogo();
     }
 
     @SuppressWarnings("unchecked")
@@ -36,10 +40,10 @@ public class CadastroBebida extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         btSalvar = new javax.swing.JButton();
         txtPreco = new javax.swing.JTextField();
-        lblFundo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setMinimumSize(new java.awt.Dimension(400, 300));
+        setMaximumSize(new java.awt.Dimension(700, 400));
+        setMinimumSize(new java.awt.Dimension(700, 400));
         addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 formComponentResized(evt);
@@ -51,45 +55,44 @@ public class CadastroBebida extends javax.swing.JFrame {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Cadastrar Bebida");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(400, 50, 207, 33);
+        jLabel1.setBounds(260, 90, 174, 32);
 
         jLabel2.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel2.setText("Nome:");
         jLabel2.setAlignmentY(0.0F);
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(180, 230, 50, 20);
+        jLabel2.setBounds(190, 140, 50, 19);
 
         txtNome.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome);
-        txtNome.setBounds(240, 210, 560, 60);
+        txtNome.setBounds(250, 140, 250, 20);
 
         jLabel3.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel3.setText("Preço:");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(190, 350, 50, 20);
+        jLabel3.setBounds(190, 190, 50, 19);
 
         txtFornecedor.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         txtFornecedor.addActionListener(this::txtFornecedorActionPerformed);
         getContentPane().add(txtFornecedor);
-        txtFornecedor.setBounds(240, 450, 560, 170);
+        txtFornecedor.setBounds(190, 250, 310, 50);
 
         jLabel4.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel4.setText("Fornecedor: ");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(240, 430, 90, 20);
+        jLabel4.setBounds(190, 230, 90, 19);
 
+        btSalvar.setBackground(new java.awt.Color(102, 102, 102));
         btSalvar.setText("Salvar");
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(400, 680, 210, 60);
+        btSalvar.setBounds(300, 320, 90, 30);
 
         txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         txtPreco.addActionListener(this::txtPrecoActionPerformed);
         getContentPane().add(txtPreco);
-        txtPreco.setBounds(240, 330, 560, 60);
-        getContentPane().add(lblFundo);
-        lblFundo.setBounds(0, 0, 1020, 770);
+        txtPreco.setBounds(250, 190, 250, 20);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -135,49 +138,42 @@ public class CadastroBebida extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPrecoActionPerformed
 
     private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
-        ajustarFundo();
+        
     }//GEN-LAST:event_formComponentResized
-
-    private void ajustarFundo() {
-        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
-
+    
+    private void criarLogo() {
+        ImageIcon referencia = new ImageIcon("src/main/java/view/Images/logo_sembck.png");
         int larguraOriginal = referencia.getIconWidth();
         int alturaOriginal = referencia.getIconHeight();
+        if (larguraOriginal <= 0) return;
 
-        int larguraPainel = getContentPane().getWidth();
-        int alturaPainel = getContentPane().getHeight();
+        int larguraDesejada = 120;
+        int alturaDesejada = (alturaOriginal * larguraDesejada) / larguraOriginal;
 
-        if (larguraPainel > 0 && alturaPainel > 0) {
-            double proporcao = Math.max(
-                (double) larguraPainel / larguraOriginal,
-                (double) alturaPainel / alturaOriginal
-            );
+        BufferedImage redimensionada = new BufferedImage(larguraDesejada, alturaDesejada, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2 = redimensionada.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g2.drawImage(referencia.getImage(), 0, 0, larguraDesejada, alturaDesejada, null);
+        g2.dispose();
 
-            int novaLargura = (int) (larguraOriginal * proporcao);
-            int novaAltura = (int) (alturaOriginal * proporcao);
-
-            Image fundoRedimensionado = referencia.getImage().getScaledInstance(
-                novaLargura,
-                novaAltura,
-                Image.SCALE_SMOOTH
-            );
-
-            lblFundo.setIcon(new ImageIcon(fundoRedimensionado));
-            lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
-            lblFundo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-            lblFundo.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
-
-            getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
+        if (lblLogo == null) {
+            lblLogo = new JLabel();
+            lblLogo.setOpaque(false);
+            getContentPane().add(lblLogo);
         }
+        lblLogo.setIcon(new ImageIcon(redimensionada));
+        lblLogo.setBounds((getContentPane().getWidth() - larguraDesejada) / 2, 2, larguraDesejada, alturaDesejada);
+        getContentPane().setComponentZOrder(lblLogo, 0);
     }
     
+    
+    private javax.swing.JLabel lblLogo;
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btSalvar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel lblFundo;
     private javax.swing.JTextField txtFornecedor;
     private javax.swing.JTextField txtNome;
     private javax.swing.JTextField txtPreco;

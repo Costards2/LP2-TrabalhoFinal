@@ -2,6 +2,11 @@ package view;
 
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Component;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JList;
+import model.Cliente;
+import model.PedidoCliente;
 
 /**
  * Tela de visualização do cardápio e realização de pedidos.
@@ -23,12 +28,13 @@ public class ViewCardapio extends javax.swing.JFrame {
         initComponents();
         this.restaurante = restaurante;
         
-        this.setSize(900, 600);            
+        this.setSize(1324, 824);            
         this.setResizable(false);           
         this.setLocationRelativeTo(null); 
         
         configurarPropriedadesTabelas();
         carregarDadosCardapio();
+        carregarClientes();
     }
 
     private void configurarPropriedadesTabelas() {
@@ -62,6 +68,29 @@ public class ViewCardapio extends javax.swing.JFrame {
         }
     }
 
+    private void carregarClientes() {
+        if (restaurante == null) return;
+        
+        javax.swing.DefaultComboBoxModel<Cliente> model = new javax.swing.DefaultComboBoxModel<>();
+        for (Cliente c : restaurante.getClientesAtivos()) {
+            model.addElement(c);
+        }
+        // Aplicamos o modelo (usando raw type ou ignorando warning se a GUI gerar String genérico)
+        jComboBox1.setModel((javax.swing.ComboBoxModel) model);
+        
+        // Renderizador para exibir apenas o nome no ComboBox
+        jComboBox1.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof Cliente) {
+                    setText(((Cliente) value).getNome());
+                }
+                return this;
+            }
+        });
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -84,8 +113,10 @@ public class ViewCardapio extends javax.swing.JFrame {
         jTable5 = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setSize(new java.awt.Dimension(1324, 824));
         getContentPane().setLayout(null);
 
@@ -117,7 +148,15 @@ public class ViewCardapio extends javax.swing.JFrame {
             new String [] {
                 "Nome", "Descrição", "Ingredientes", "Preço"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(jTable2);
 
         getContentPane().add(jScrollPane1);
@@ -133,7 +172,15 @@ public class ViewCardapio extends javax.swing.JFrame {
             new String [] {
                 "Nome", "Fornecedor", "Preço"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane4.setViewportView(jTable3);
 
         getContentPane().add(jScrollPane4);
@@ -144,16 +191,20 @@ public class ViewCardapio extends javax.swing.JFrame {
         jSpinner1.setBounds(126, 338, 129, 22);
 
         jLabel2.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
-        jLabel2.setText("Quantidade:");
+        jLabel2.setText("Cliente:");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(10, 340, 114, 24);
+        jLabel2.setBounds(680, 340, 80, 24);
 
         jButton1.setBackground(new java.awt.Color(51, 255, 255));
         jButton1.setFont(new java.awt.Font("Liberation Sans", 1, 15)); // NOI18N
         jButton1.setText("Adicionar ao pedido");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
         getContentPane().add(jButton1);
-        jButton1.setBounds(270, 340, 235, 27);
+        jButton1.setBounds(275, 340, 230, 24);
 
         jTable4.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -173,7 +224,7 @@ public class ViewCardapio extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel6.setText("Meu carrinho");
+        jLabel6.setText(" ");
         getContentPane().add(jLabel6);
         jLabel6.setBounds(0, 0, 0, 0);
 
@@ -185,15 +236,20 @@ public class ViewCardapio extends javax.swing.JFrame {
 
         jTable5.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Item", "Preço unitário", "Quantidade", "Preço total"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane6.setViewportView(jTable5);
 
         getContentPane().add(jScrollPane6);
@@ -203,14 +259,32 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Total: R$ 0,00");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(560, 640, 160, 32);
+        jLabel3.setBounds(10, 630, 1270, 32);
 
         jButton2.setBackground(new java.awt.Color(51, 255, 51));
         jButton2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jButton2.setText("Fazer pedido");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
         getContentPane().add(jButton2);
-        jButton2.setBounds(520, 680, 240, 39);
+        jButton2.setBounds(10, 680, 1270, 39);
+
+        jLabel8.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
+        jLabel8.setText("Quantidade:");
+        getContentPane().add(jLabel8);
+        jLabel8.setBounds(10, 340, 114, 24);
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBox1ActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jComboBox1);
+        jComboBox1.setBounds(760, 340, 230, 24);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -250,11 +324,33 @@ public class ViewCardapio extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Carrinho vazio!", "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        JOptionPane.showMessageDialog(this, "Pedido enviado!");
+        
+        // Verifica se há um cliente selecionado
+        Object selecionado = jComboBox1.getSelectedItem();
+        if (!(selecionado instanceof Cliente)) {
+            JOptionPane.showMessageDialog(this, "Selecione um cliente válido!", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Cliente clienteSelecionado = (Cliente) selecionado;
+        int idPedido = (int) (System.currentTimeMillis() % 100000); // Gera um ID temporário simples
+        
+        PedidoCliente novoPedido = new PedidoCliente(idPedido); 
+        novoPedido.setValorTotal((float) valorTotalPedido);
+        
+        clienteSelecionado.getConta().addPedido(novoPedido);
+
+        JOptionPane.showMessageDialog(this, "Pedido #" + idPedido + " registrado para: " + clienteSelecionado.getNome() + 
+                                            "\nTotal do pedido: R$ " + String.format("%.2f", valorTotalPedido));
+                                            
         ((DefaultTableModel) jTable5.getModel()).setRowCount(0);
         valorTotalPedido = 0.0;
         jLabel3.setText("Total Pedido: R$ 0,00");
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // Pode ser utilizado para atualizar informações se o cliente mudar
+    }//GEN-LAST:event_jComboBox1ActionPerformed
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new ViewCardapio().setVisible(true));
@@ -263,6 +359,7 @@ public class ViewCardapio extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -270,6 +367,7 @@ public class ViewCardapio extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
