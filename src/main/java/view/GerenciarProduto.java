@@ -3,6 +3,7 @@ package view;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -74,82 +75,132 @@ public class GerenciarProduto extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Titulo = new javax.swing.JLabel();
-        lbBebidas = new javax.swing.JLabel();
-        comidasIncluirButton = new javax.swing.JButton();
-        comidasExcluirButton = new javax.swing.JButton();
-        tabelaComidas = new javax.swing.JScrollPane();
-        jTable4 = new javax.swing.JTable();
-        tabelaBebidas = new javax.swing.JScrollPane();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
-        lbComidas = new javax.swing.JLabel();
-        bebidasIncluirButton = new javax.swing.JButton();
-        bebidasExcluirButton = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jScrollPane5 = new javax.swing.JScrollPane();
+        jTable4 = new javax.swing.JTable();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        addComponentListener(new java.awt.event.ComponentAdapter() {
-            public void componentResized(java.awt.event.ComponentEvent evt) {
-                formComponentResized(evt);
-            }
-        });
-        getContentPane().setLayout(null);
 
-        Titulo.setFont(new java.awt.Font("Liberation Sans", 0, 36));
-        Titulo.setText("Gerenciar Produto");
-        getContentPane().add(Titulo);
-        Titulo.setBounds(500, 150, 320, 40);
+        jLabel1.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("Gerenciar Produto");
 
-        lbBebidas.setFont(new java.awt.Font("Liberation Sans", 0, 24));
-        lbBebidas.setText("Bebidas");
-        getContentPane().add(lbBebidas);
-        lbBebidas.setBounds(80, 450, 100, 30);
+        jLabel3.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
+        jLabel3.setText("Bebidas");
 
-        comidasIncluirButton.setText("Incluir");
-        comidasIncluirButton.addActionListener(this::comidasIncluirButtonActionPerformed);
-        getContentPane().add(comidasIncluirButton);
-        comidasIncluirButton.setBounds(850, 250, 80, 30);
+        jButton1.setText("Incluir");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        comidasExcluirButton.setText("Excluir");
-        comidasExcluirButton.addActionListener(this::comidasExcluirButtonActionPerformed);
-        getContentPane().add(comidasExcluirButton);
-        comidasExcluirButton.setBounds(850, 300, 80, 30);
-
-        jTable4.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
-            new String [] { "Nome", "Descrição", "Ingredientes", "Preço" }
-        ) {
-            boolean[] canEdit = new boolean [] { false, false, false, false };
-            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
-        });
-        tabelaComidas.setViewportView(jTable4);
-        getContentPane().add(tabelaComidas);
-        tabelaComidas.setBounds(80, 250, 740, 150);
+        jButton2.setText("Excluir");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
-            new String [] { "Nome", "Fornecedor", "Preço" }
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Nome", "Fornecedor", "Preço"
+            }
         ) {
-            boolean[] canEdit = new boolean [] { false, false, false };
-            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
-        tabelaBebidas.setViewportView(jTable2);
-        getContentPane().add(tabelaBebidas);
-        tabelaBebidas.setBounds(80, 490, 740, 150);
+        jScrollPane2.setViewportView(jTable2);
 
-        lbComidas.setFont(new java.awt.Font("Liberation Sans", 0, 24));
-        lbComidas.setText("Comidas");
-        getContentPane().add(lbComidas);
-        lbComidas.setBounds(80, 210, 100, 30);
+        jLabel4.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
+        jLabel4.setText("Comidas");
 
-        bebidasIncluirButton.setText("Incluir");
-        bebidasIncluirButton.addActionListener(this::bebidasIncluirButtonActionPerformed);
-        getContentPane().add(bebidasIncluirButton);
-        bebidasIncluirButton.setBounds(850, 490, 80, 30);
+        jTable4.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Nome", "Descrição", "Ingredientes", "Preço"
+            }
+        ));
+        jScrollPane5.setViewportView(jTable4);
 
-        bebidasExcluirButton.setText("Excluir");
-        bebidasExcluirButton.addActionListener(this::bebidasExcluirButtonActionPerformed);
-        getContentPane().add(bebidasExcluirButton);
-        bebidasExcluirButton.setBounds(850, 540, 80, 30);
+        jButton5.setText("Incluir");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
+        jButton6.setText("Excluir");
+        jButton6.addActionListener(this::jButton6ActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 742, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 742, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jButton6)
+                                    .addComponent(jButton5)
+                                    .addComponent(jButton2)
+                                    .addComponent(jButton1))))
+                        .addGap(22, 22, 22))))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(jLabel1)
+                .addGap(45, 45, 45)
+                .addComponent(jLabel4)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addComponent(jButton1)
+                        .addGap(31, 31, 31)
+                        .addComponent(jButton2)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel3)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(38, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButton5)
+                        .addGap(31, 31, 31)
+                        .addComponent(jButton6)
+                        .addGap(72, 72, 72))))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -234,16 +285,32 @@ public class GerenciarProduto extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel Titulo;
-    private javax.swing.JButton bebidasExcluirButton;
-    private javax.swing.JButton bebidasIncluirButton;
-    private javax.swing.JButton comidasExcluirButton;
-    private javax.swing.JButton comidasIncluirButton;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JTable jTable2;
     private javax.swing.JTable jTable4;
-    private javax.swing.JLabel lbBebidas;
-    private javax.swing.JLabel lbComidas;
-    private javax.swing.JScrollPane tabelaBebidas;
-    private javax.swing.JScrollPane tabelaComidas;
     // End of variables declaration//GEN-END:variables
+
+    private void jButton1ActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void jButton2ActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void jButton5ActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void jButton6ActionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
