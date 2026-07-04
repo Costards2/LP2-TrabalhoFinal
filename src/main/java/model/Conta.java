@@ -68,6 +68,7 @@ public class Conta {
     }
     
     public void addPedido(PedidoCliente p) {
+        this.valor += p.getValorTotal();
         this.listaPedidos.add(p);
     }
     
