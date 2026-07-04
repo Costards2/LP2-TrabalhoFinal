@@ -7,6 +7,10 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.JList;
 import model.Cliente;
 import model.PedidoCliente;
+import model.ItemCardapio;
+import model.ItemComida;
+import model.ItemBebida;
+import model.ItemPedido;
 
 /**
  * Tela de visualização do cardápio e realização de pedidos.
@@ -124,19 +128,19 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel1.setText("Cardápio");
         jLabel1.setToolTipText("");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(568, 16, 160, 47);
+        jLabel1.setBounds(568, 16, 160, 42);
 
         jLabel4.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Bebidas");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(660, 60, 620, 32);
+        jLabel4.setBounds(660, 60, 620, 28);
 
         jLabel5.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Comidas");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(10, 60, 620, 32);
+        jLabel5.setBounds(10, 60, 620, 28);
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -177,7 +181,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel2.setText("Cliente");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(620, 340, 114, 24);
+        jLabel2.setBounds(620, 340, 114, 22);
 
         jButton1.setBackground(new java.awt.Color(51, 255, 255));
         jButton1.setFont(new java.awt.Font("Liberation Sans", 1, 15)); // NOI18N
@@ -212,14 +216,11 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel7.setText("Meu carrinho");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(10, 370, 1270, 32);
+        jLabel7.setBounds(10, 370, 1270, 28);
 
         jTable5.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Item", "Preço unitário", "Quantidade", "Preço total"
@@ -234,19 +235,19 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Total: R$ 0,00");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(560, 620, 160, 32);
+        jLabel3.setBounds(560, 620, 160, 28);
 
         jButton2.setBackground(new java.awt.Color(51, 255, 51));
         jButton2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         jButton2.setText("Fazer pedido");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         getContentPane().add(jButton2);
-        jButton2.setBounds(520, 660, 240, 39);
+        jButton2.setBounds(520, 660, 240, 34);
 
         jLabel8.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel8.setText("Quantidade:");
         getContentPane().add(jLabel8);
-        jLabel8.setBounds(20, 340, 114, 24);
+        jLabel8.setBounds(20, 340, 114, 22);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
@@ -301,6 +302,55 @@ public class ViewCardapio extends javax.swing.JFrame {
         }
         
         Cliente clienteSelecionado = (Cliente) selecionado;
+        
+        // 1. Cria a lista que será enviada para o Restaurante
+        java.util.ArrayList<ItemPedido> itensDoCarrinho = new java.util.ArrayList<>();
+        DefaultTableModel carrinhoModel = (DefaultTableModel) jTable5.getModel();
+        
+        // 2. Varre o carrinho lendo os dados da tabela
+        for (int i = 0; i < carrinhoModel.getRowCount(); i++) {
+            String nomeDoItem = (String) carrinhoModel.getValueAt(i, 0);
+            int quantidade = (int) carrinhoModel.getValueAt(i, 2);
+            
+            // Busca o objeto polimórfico (pode vir como ItemComida ou ItemBebida)
+            ItemCardapio itemOriginal = buscarItemCardapioPorNome(nomeDoItem);
+            
+            if (itemOriginal != null) {
+                // Instancia o ItemPedido usando o construtor (ItemCardapio item, int qnt)
+                ItemPedido novoItemPedido = new ItemPedido(itemOriginal, quantidade);
+                
+                // Adiciona na lista temporária
+                itensDoCarrinho.add(novoItemPedido);
+            } else {
+                System.err.println("Aviso: Item '" + nomeDoItem + "' não encontrado no cardápio.");
+            }
+        }
+        
+        // 3. Chama o método delegado no Restaurante
+        // Obs: Certifique-se de que o método 'receberPedido' já exista na classe Restaurante!
+        restaurante.receberPedido(clienteSelecionado, itensDoCarrinho);
+
+        // 4. Feedback visual e limpeza da tela
+        JOptionPane.showMessageDialog(this, "Pedido recebido com sucesso para: " + clienteSelecionado.getNome() + 
+                                            "\nTotal do pedido: R$ " + String.format("%.2f", valorTotalPedido));
+                                            
+        carrinhoModel.setRowCount(0);
+        valorTotalPedido = 0.0;
+        jLabel3.setText("Total: R$ 0,00");
+        
+        /*if (jTable5.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this, "Carrinho vazio!", "Erro", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        // Verifica se há um cliente selecionado
+        Object selecionado = jComboBox1.getSelectedItem();
+        if (!(selecionado instanceof Cliente)) {
+            JOptionPane.showMessageDialog(this, "Selecione um cliente válido!", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Cliente clienteSelecionado = (Cliente) selecionado;
         int idPedido = (int) (System.currentTimeMillis() % 100000); // Gera um ID temporário simples
         
         PedidoCliente novoPedido = new PedidoCliente(idPedido); 
@@ -313,13 +363,29 @@ public class ViewCardapio extends javax.swing.JFrame {
                                             
         ((DefaultTableModel) jTable5.getModel()).setRowCount(0);
         valorTotalPedido = 0.0;
-        jLabel3.setText("Total Pedido: R$ 0,00");
+        jLabel3.setText("Total Pedido: R$ 0,00");*/
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
         // Pode ser utilizado para atualizar informações se o cliente mudar
     }//GEN-LAST:event_jComboBox1ActionPerformed
-
+    
+    private ItemCardapio buscarItemCardapioPorNome(String nomeItem) {
+        // Primeiro procura nas comidas
+        for (ItemComida comida : restaurante.getComidas()) {
+            if (comida.getNome().equals(nomeItem)) {
+                return comida;
+            }
+        }
+        // Se não achou, procura nas bebidas
+        for (ItemBebida bebida : restaurante.getBebidas()) {
+            if (bebida.getNome().equals(nomeItem)) {
+                return bebida;
+            }
+        }
+        return null; // Caso de erro (não deveria acontecer se a tabela for montada corretamente)
+    }
+    
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new ViewCardapio().setVisible(true));
     }

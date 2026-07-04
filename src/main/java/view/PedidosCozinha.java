@@ -4,6 +4,13 @@
  */
 package view;
 
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import model.Restaurante;
+import model.Cliente;
+import model.PedidoCliente;
+import model.ItemPedido;
+
 /**
  *
  * @author Pichau
@@ -11,12 +18,17 @@ package view;
 public class PedidosCozinha extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PedidosCozinha.class.getName());
+    
+    private Restaurante restaurante;
 
     /**
      * Creates new form PedidosCozinha
      */
-    public PedidosCozinha() {
+    public PedidosCozinha(Restaurante restaurante) {
         initComponents();
+        
+        this.restaurante = restaurante;
+        atualizarTabela();
     }
 
     /**
@@ -89,8 +101,88 @@ public class PedidosCozinha extends javax.swing.JFrame {
 
     private void ButtonAtualizarStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonAtualizarStatusActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_ButtonAtualizarStatusActionPerformed
+        int linhaSelecionada = tabelaPedidos.getSelectedRow();
 
+        // Verifica se alguma linha foi clicada
+        if (linhaSelecionada == -1) {
+            JOptionPane.showMessageDialog(this, "Por favor, selecione um pedido na tabela.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Pega o ID da coluna 0
+        int idPedido = (int) tabelaPedidos.getValueAt(linhaSelecionada, 0);
+
+        // Busca o pedido real na estrutura de dados
+        PedidoCliente pedido = buscarPedidoPorId(idPedido);
+
+        if (pedido != null) {
+            if ("Entregue".equalsIgnoreCase(pedido.getStatusPedido())) {
+                JOptionPane.showMessageDialog(this, "O Pedido #" + idPedido + " já está entregue!", "Atenção", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+
+            // Atualiza o objeto. (Lembre-se de criar o método setStatusPedido na classe PedidoCliente)
+            pedido.setStatusPedido("Entregue");
+
+            // Recarrega a tabela visualmente
+            atualizarTabela();
+            
+            JOptionPane.showMessageDialog(this, "Pedido #" + idPedido + " atualizado para Entregue com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "Erro: Pedido não encontrado no sistema.", "Erro", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_ButtonAtualizarStatusActionPerformed
+    
+    private void atualizarTabela() {
+        DefaultTableModel modelo = (DefaultTableModel) tabelaPedidos.getModel();
+        modelo.setNumRows(0); // Limpa as linhas vazias que o NetBeans cria por padrão
+
+        if (restaurante != null && restaurante.getClientesAtivos() != null) {
+            for (Cliente cliente : restaurante.getClientesAtivos()) {
+                if (cliente.getConta() != null && cliente.getConta().getListaPedidos() != null) {
+                    for (PedidoCliente pedido : cliente.getConta().getListaPedidos()) {
+                        
+                        // Formata os itens para aparecerem na mesma célula
+                        StringBuilder itensStr = new StringBuilder();
+                        if (pedido.getItensPedido() != null) {
+                            for (ItemPedido item : pedido.getItensPedido()) {
+                                // Presume que ItemPedido tem um bom método toString()
+                                itensStr.append(item.getItem().getNome()).append(", ");
+                            }
+                        }
+                        
+                        // Remove a última vírgula se houver itens
+                        if (itensStr.length() > 0) {
+                            itensStr.setLength(itensStr.length() - 2);
+                        }
+                        
+                        // Adiciona a linha preenchida na tabela
+                        modelo.addRow(new Object[]{
+                            pedido.getId(),
+                            itensStr.toString(),
+                            pedido.getStatusPedido()
+                        });
+                    }
+                }
+            }
+        }
+    }
+    
+    private PedidoCliente buscarPedidoPorId(int id) {
+        if (restaurante != null && restaurante.getClientesAtivos() != null) {
+            for (Cliente cliente : restaurante.getClientesAtivos()) {
+                if (cliente.getConta() != null && cliente.getConta().getListaPedidos() != null) {
+                    for (PedidoCliente pedido : cliente.getConta().getListaPedidos()) {
+                        if (pedido.getId() == id) {
+                            return pedido;
+                        }
+                    }
+                }
+            }
+        }
+        return null;
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -113,7 +205,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PedidosCozinha().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PedidosCozinha(null).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

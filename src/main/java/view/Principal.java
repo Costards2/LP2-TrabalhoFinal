@@ -150,7 +150,7 @@ public class Principal extends javax.swing.JFrame {
 
     private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharContaActionPerformed
         // TODO add your handling code here:
-        new Pagamento().setVisible(true);
+        new Pagamento(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btFecharContaActionPerformed
 
     private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCardapioActionPerformed
@@ -164,7 +164,7 @@ public class Principal extends javax.swing.JFrame {
 
     private void btPedidosAbertosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPedidosAbertosActionPerformed
         // TODO add your handling code here:
-        new PedidosCozinha().setVisible(true);
+        new PedidosCozinha(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btPedidosAbertosActionPerformed
 
     private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharPedidoActionPerformed

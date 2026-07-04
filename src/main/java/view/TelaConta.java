@@ -68,6 +68,13 @@ public class TelaConta extends javax.swing.JFrame {
                 return this;
             }
         });
+        
+        Cliente c = (Cliente) comboClientes.getSelectedItem();
+        if (c != null) {
+            txtNome.setText(c.getNome());
+            txtBonus.setText(String.format("R$ %.2f", c.getBonus()));
+            atualizarTabela(c);
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -102,19 +109,14 @@ public class TelaConta extends javax.swing.JFrame {
         comboClientes.addActionListener(this::comboClientesActionPerformed);
 
         txtNome.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtNome.setText("jLabel3");
 
         jLabel4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel4.setText("Bônus Disponível:");
 
         txtBonus.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtBonus.setText("jLabel5");
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
                 {null, null}
             },
             new String [] {
@@ -135,10 +137,7 @@ public class TelaConta extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Item", "Quantidade", "Valor Unitário", "Total"
@@ -228,7 +227,7 @@ public class TelaConta extends javax.swing.JFrame {
         // TODO add your handling code here:
         Cliente c = (Cliente) comboClientes.getSelectedItem();
         if (c != null) {
-            txtNome.setText("Nome: " + c.getNome());
+            txtNome.setText(c.getNome());
             txtBonus.setText(String.format("R$ %.2f", c.getBonus()));
             atualizarTabela(c);
         }
@@ -242,15 +241,47 @@ public class TelaConta extends javax.swing.JFrame {
             model.addRow(new Object[]{"Pedido #" + p.getId(), 1, p.getValorTotal(), p.getValorTotal()});
             total += p.getValorTotal();
         }
-        jTable2.setValueAt(String.format("R$ %.2f", total), 0, 1);
+        
+        jTable2.setValueAt(String.format("R$ %.2f", total), 0, 0);
+        
+        if(jCheckBox1.isSelected()){
+            jTable2.setValueAt(String.format("R$ %.2f", (total - c.getBonusAcumulado() > 0) ? total - c.getBonusAcumulado():0.0f), 0, 1);
+        } else {
+            jTable2.setValueAt(String.format("R$ %.2f", total), 0, 1);
+        }
     }
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+        
+        Cliente clienteSelecionado = (Cliente) comboClientes.getSelectedItem();
+        
+        if (clienteSelecionado == null) {
+            JOptionPane.showMessageDialog(this, "Por favor, selecione um cliente primeiro.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }else if(clienteSelecionado.getConta().getValor() == 0) {
+            JOptionPane.showMessageDialog(this, "Por favor, faça um pedido antes!", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
         JOptionPane.showMessageDialog(this, "Redirecionando para pagamento...");
+        
+        // 2. Verifica se a checkbox do bônus está marcada
+        boolean usarBonus = jCheckBox1.isSelected();
+        
+        // 3. Instancia a tela de Pagamento usando o Construtor 2
+        Pagamento telaPagamento = new Pagamento(restaurante, clienteSelecionado, usarBonus);
+        telaPagamento.setVisible(true);
+        
+        // 4. (Opcional) Fecha a tela de Conta após abrir a de pagamento
+        this.dispose();
     }
 
     private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {
-        // Implementar lógica de desconto no total da jTable2
+        Cliente clienteSelecionado = (Cliente) comboClientes.getSelectedItem();
+        
+        if(clienteSelecionado != null) {
+            atualizarTabela(clienteSelecionado);
+        } 
     }
 
     private void ajustarFundo() {

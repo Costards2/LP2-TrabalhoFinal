@@ -1,9 +1,14 @@
 package view;
 
 import java.awt.Image;
-import java.util.ArrayList;
 import javax.swing.ImageIcon;
+import java.awt.Component;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
 import model.Cliente;
+import model.Restaurante;
+import model.PedidoCliente;
 
 /**
  *
@@ -13,10 +18,39 @@ public class Pagamento extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Pagamento.class.getName());
     
+    private Restaurante restaurante;
+    private boolean aplicarBonus;
+    
     /**
      * Creates new form Pagamento
      */
-    public Pagamento() {
+    /**
+     * CONSTRUTOR 1: Chamado pelo Menu Principal (Sem cliente pré-selecionado)
+     */
+    public Pagamento(Restaurante restaurante) {
+        this.restaurante = restaurante;
+        this.aplicarBonus = false; // Por padrão, não aplica bônus
+        
+        inicializarTela();
+    }
+
+    /**
+     * CONSTRUTOR 2: Chamado pela TelaConta (Com cliente e bônus pré-selecionados)
+     */
+    public Pagamento(Restaurante restaurante, Cliente clientePreSelecionado, boolean aplicarBonus) {
+        this.restaurante = restaurante;
+        this.aplicarBonus = aplicarBonus;
+        
+        inicializarTela();
+        
+        // Seleciona o cliente que veio da TelaConta automaticamente
+        if (clientePreSelecionado != null) {
+            cmbCliente.setSelectedItem(clientePreSelecionado);
+        }
+    }
+    
+    // Método auxiliar para não repetir código nos dois construtores
+    private void inicializarTela() {
         initComponents();
         
         this.setSize(900, 600);              
@@ -24,10 +58,69 @@ public class Pagamento extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
         
         ajustarFundo();
+        configurarComboBoxes();
     }
     
     public void preencheCli(){
 
+    }
+    
+    // Configura as opções dos menus suspensos
+    private void configurarComboBoxes() {
+        // 1. Populando Formas de Pagamento
+        cmbFormaPagamento.removeAllItems();
+        cmbFormaPagamento.addItem("Dinheiro");
+        cmbFormaPagamento.addItem("Pix");
+        cmbFormaPagamento.addItem("Cartão de Crédito");
+        cmbFormaPagamento.addItem("Cartão de Débito");
+        
+        // 2. Populando Clientes
+        if (restaurante != null) {
+            javax.swing.DefaultComboBoxModel<Cliente> model = new javax.swing.DefaultComboBoxModel<>();
+            for (Cliente c : restaurante.getClientesAtivos()) {
+                model.addElement(c);
+            }
+            cmbCliente.setModel((javax.swing.ComboBoxModel) model);
+            
+            // Renderizador para mostrar só o nome do cliente
+            cmbCliente.setRenderer(new DefaultListCellRenderer() {
+                @Override
+                public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                    super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                    if (value instanceof Cliente) {
+                        setText(((Cliente) value).getNome());
+                    }
+                    return this;
+                }
+            });
+        }
+        
+        // 3. Adiciona um evento para recalcular o total sempre que o usuário trocar o cliente
+        cmbCliente.addActionListener(evt -> calcularTotalPagar());
+    }
+    
+    // Método que calcula e exibe o valor final
+    private void calcularTotalPagar() {
+        Cliente c = (Cliente) cmbCliente.getSelectedItem();
+        if (c == null) return;
+
+        // Soma o total da conta (Baseado na sua lógica da TelaConta)
+        float totalBruto = 0;
+        if (c.getConta() != null && c.getConta().getPedidos() != null) {
+            for (PedidoCliente p : c.getConta().getPedidos()) {
+                totalBruto += p.getValorTotal();
+            }
+        }
+        
+        float totalComDesconto = totalBruto;
+        
+        // Aplica o bônus se a flag estiver ativada
+        if (aplicarBonus) {
+            totalComDesconto -= c.getBonus();
+            if (totalComDesconto < 0) totalComDesconto = 0; // Evita valor negativo
+        }
+        
+        lblTotal.setText(String.format("Total a Pagar: R$ %.2f", totalComDesconto));
     }
 
     /**
@@ -39,13 +132,14 @@ public class Pagamento extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblFundo = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         cmbCliente = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         btConcluir = new javax.swing.JButton();
         cmbFormaPagamento = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        lblFundo = new javax.swing.JLabel();
+        lblTotal = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(400, 300));
@@ -57,32 +151,32 @@ public class Pagamento extends javax.swing.JFrame {
         getContentPane().setLayout(null);
 
         jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Pagamento");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(145, 48, 114, 27);
+        jLabel1.setBounds(145, 48, 129, 28);
         getContentPane().add(cmbCliente);
-        cmbCliente.setBounds(89, 119, 228, 26);
+        cmbCliente.setBounds(89, 119, 228, 22);
 
         jLabel2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Cliente:");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(90, 93, 195, 21);
+        jLabel2.setBounds(90, 93, 195, 22);
 
-        btConcluir.setText("Concluir");
+        btConcluir.setText("Efetuar pagamento");
+        btConcluir.addActionListener(this::btConcluirActionPerformed);
         getContentPane().add(btConcluir);
-        btConcluir.setBounds(163, 239, 77, 27);
+        btConcluir.setBounds(120, 250, 160, 22);
         getContentPane().add(cmbFormaPagamento);
-        cmbFormaPagamento.setBounds(89, 183, 228, 26);
+        cmbFormaPagamento.setBounds(89, 183, 228, 22);
 
         jLabel4.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Forma de Pagamento:");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(87, 156, 195, 21);
-        getContentPane().add(lblFundo);
-        lblFundo.setBounds(20, 10, 360, 290);
+        jLabel4.setBounds(87, 156, 195, 22);
+
+        lblTotal.setText("Total a pagar: R$0,00");
+        getContentPane().add(lblTotal);
+        lblTotal.setBounds(90, 220, 230, 16);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -90,6 +184,38 @@ public class Pagamento extends javax.swing.JFrame {
     private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
         ajustarFundo();
     }//GEN-LAST:event_formComponentResized
+
+    private void btConcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btConcluirActionPerformed
+        // TODO add your handling code here:
+        
+        // 1. Resgata o cliente selecionado no ComboBox
+        Cliente clienteSelecionado = (Cliente) cmbCliente.getSelectedItem();
+        
+        // 2. Validação de segurança (garante que um cliente foi escolhido)
+        if (clienteSelecionado == null) {
+            JOptionPane.showMessageDialog(this, 
+                "Por favor, selecione um cliente para efetuar o pagamento.", 
+                "Aviso", 
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        } else if(clienteSelecionado.getConta().getValor() == 0) {
+            JOptionPane.showMessageDialog(this, "Por favor, faça um pedido antes!", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // 3. Chama o método na classe Restaurante (delega a regra de negócio)
+        // A variável 'aplicarBonus' já existe na sua classe Pagamento e guarda o status do bônus
+        restaurante.pagarConta(clienteSelecionado, aplicarBonus);
+        
+        // 4. Exibe mensagem de sucesso
+        JOptionPane.showMessageDialog(this, 
+            "Pagamento do cliente " + clienteSelecionado.getNome() + " efetuado com sucesso!", 
+            "Pagamento Concluído", 
+            JOptionPane.INFORMATION_MESSAGE);
+        
+        // 5. Fecha a tela de pagamento após concluir
+        this.dispose();
+    }//GEN-LAST:event_btConcluirActionPerformed
 
     private void ajustarFundo() {
         ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
@@ -119,7 +245,12 @@ public class Pagamento extends javax.swing.JFrame {
             lblFundo.setBounds(0, 0, larguraPainel, alturaPainel);
             lblFundo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
             lblFundo.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
-
+            
+            // Verifica se o lblFundo já foi adicionado à tela. Se não foi, adiciona agora!
+            if (lblFundo.getParent() != getContentPane()) {
+                getContentPane().add(lblFundo);
+            }
+            
             getContentPane().setComponentZOrder(lblFundo, getContentPane().getComponentCount() - 1);
         }
     }
@@ -132,5 +263,6 @@ public class Pagamento extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel lblFundo;
+    private javax.swing.JLabel lblTotal;
     // End of variables declaration//GEN-END:variables
 }
