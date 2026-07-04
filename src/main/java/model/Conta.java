@@ -25,7 +25,7 @@ public class Conta {
             somaPedidos += pedido.getValorTotal();
         }
         
-        float bonusDisp = c.getBonusAcumulado();
+        /*float bonusDisp = c.getBonusAcumulado();
         
         if(bonusDisp > 0 && somaPedidos > 0) {
             if(bonusDisp >= somaPedidos) {
@@ -40,6 +40,20 @@ public class Conta {
         } else {
             this.bonusUsado = 0.00f;
             this.valor = somaPedidos;
+        }*/
+        
+        if(bonusUsado > 0 && somaPedidos > 0) {
+            if(bonusUsado >= somaPedidos) {
+                this.valor = 0.00f;
+                c.setBonusAcumulado(bonusUsado - somaPedidos);
+                this.bonusUsado = somaPedidos;
+            } else {
+                this.valor = somaPedidos - bonusUsado;
+                c.setBonusAcumulado(0.00f);
+            }
+        } else {
+            this.bonusUsado = 0.00f;
+            this.valor = somaPedidos;
         }
         
         if(somaPedidos > 0) {
@@ -48,13 +62,15 @@ public class Conta {
             c.setBonusAcumulado(bonusAtualizado);
         }
         
+        this.listaPedidos.clear();
+        
         return this.valor;
     }
     
     public void addPedido(PedidoCliente p) {
         this.listaPedidos.add(p);
     }
-
+    
     // Getters e Setters padrão
     public float getBonusUsado() { return this.bonusUsado; }
     public void setBonusUsado(float b) { this.bonusUsado = b; }

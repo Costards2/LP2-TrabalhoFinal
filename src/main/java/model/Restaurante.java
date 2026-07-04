@@ -182,6 +182,20 @@ public class Restaurante {
         
         this.idPedidos++;
     }
+    
+    public void pagarConta(Cliente cliente, boolean bonus) {
+        if (cliente == null || cliente.getConta() == null) {
+            return;
+        }
+        
+        if(bonus) {
+            cliente.getConta().setBonusUsado(cliente.getBonusAcumulado());
+        } else {
+            cliente.getConta().setBonusUsado(0.0f);
+        }
+        
+        cliente.getConta().fecharConta(cliente);
+    }
 
     /* =========================
        GETTERS E SETTERS

@@ -150,7 +150,7 @@ public class Principal extends javax.swing.JFrame {
 
     private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharContaActionPerformed
         // TODO add your handling code here:
-        new Pagamento().setVisible(true);
+        new Pagamento(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btFecharContaActionPerformed
 
     private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCardapioActionPerformed
