@@ -164,7 +164,7 @@ public class Principal extends javax.swing.JFrame {
 
     private void btPedidosAbertosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPedidosAbertosActionPerformed
         // TODO add your handling code here:
-        new PedidosCozinha().setVisible(true);
+        new PedidosCozinha(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btPedidosAbertosActionPerformed
 
     private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharPedidoActionPerformed

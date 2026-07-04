@@ -17,10 +17,13 @@ public class Restaurante {
     private ArrayList<ItemBebida> bebidas;
     private ArrayList<Mesa> mesas;
     private ArrayList<Cliente> clientesAtivos;
+    
+    private int idPedidos;
 
     public Restaurante(Gerente gerente, Cozinha cozinha) {
         this.gerente = gerente;
         this.cozinha = cozinha;
+        this.idPedidos = 1;
 
         cardapio = new ArrayList<>();
         comidas = new ArrayList<>();
@@ -161,6 +164,23 @@ public class Restaurante {
         if (cliente != null) {
             clientesAtivos.add(cliente);
         }
+    }
+    
+    public void receberPedido(Cliente cliente, ArrayList<ItemPedido> itens) {
+        if (cliente == null || cliente.getConta() == null || itens == null || itens.isEmpty()) {
+            System.err.println("Erro: Dados inválidos para gerar o pedido.");
+            return;
+        }
+        
+        PedidoCliente novoPedido = new PedidoCliente(this.idPedidos);
+        
+        for(ItemPedido item : itens) {
+            novoPedido.addItemPedido(item);
+        }
+        
+        cliente.getConta().addPedido(novoPedido);
+        
+        this.idPedidos++;
     }
 
     /* =========================
