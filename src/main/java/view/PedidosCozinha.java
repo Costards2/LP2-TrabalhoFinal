@@ -49,7 +49,15 @@ public class PedidosCozinha extends javax.swing.JFrame {
             new String [] {
                 "ID do pedido", "Itens", "Status"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tabelaPedidos);
 
         ButtonAtualizarStatus.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N

@@ -32,7 +32,7 @@ public class TelaConta extends javax.swing.JFrame {
         initComponents();
         
         // Configuração de tamanho padrão do sistema
-        this.setSize(1324, 824);            
+        this.setSize(600, 484);            
         this.setResizable(false);           
         this.setLocationRelativeTo(null);
         
@@ -102,13 +102,11 @@ public class TelaConta extends javax.swing.JFrame {
         comboClientes.addActionListener(this::comboClientesActionPerformed);
 
         txtNome.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtNome.setText("jLabel3");
 
         jLabel4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel4.setText("Bônus Disponível:");
 
         txtBonus.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtBonus.setText("jLabel5");
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -120,7 +118,15 @@ public class TelaConta extends javax.swing.JFrame {
             new String [] {
                 "Total Bruto", "valor"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jTable2.setMinimumSize(new java.awt.Dimension(30, 30));
         jScrollPane2.setViewportView(jTable2);
 
@@ -147,9 +153,16 @@ public class TelaConta extends javax.swing.JFrame {
             Class[] types = new Class [] {
                 java.lang.String.class, java.lang.Integer.class, java.lang.Float.class, java.lang.Float.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
         jTable1.setShowGrid(false);
