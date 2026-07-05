@@ -278,6 +278,13 @@ public class TelaConta extends javax.swing.JFrame {
             return;
         }
         
+        for(PedidoCliente p : clienteSelecionado.getConta().getListaPedidos()) {
+            if(p.getStatusPedido().equals("Aberto")) {
+                JOptionPane.showMessageDialog(this, "Todos os pedidos devem ser entregues!", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+        
         JOptionPane.showMessageDialog(this, "Redirecionando para pagamento...");
         
         // 2. Verifica se a checkbox do bônus está marcada
