@@ -56,7 +56,6 @@ public class Principal extends javax.swing.JFrame {
         btMeusPedidos = new javax.swing.JMenuItem();
         menuCozinha = new javax.swing.JMenu();
         btPedidosAbertos = new javax.swing.JMenuItem();
-        btFecharPedido = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -115,10 +114,6 @@ public class Principal extends javax.swing.JFrame {
         btPedidosAbertos.addActionListener(this::btPedidosAbertosActionPerformed);
         menuCozinha.add(btPedidosAbertos);
 
-        btFecharPedido.setText("Fechar Pedido");
-        btFecharPedido.addActionListener(this::btFecharPedidoActionPerformed);
-        menuCozinha.add(btFecharPedido);
-
         jMenuBar1.add(menuCozinha);
 
         setJMenuBar(jMenuBar1);
@@ -172,10 +167,6 @@ public class Principal extends javax.swing.JFrame {
         // TODO add your handling code here:
         new PedidosCozinha(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btPedidosAbertosActionPerformed
-
-    private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharPedidoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btFecharPedidoActionPerformed
 
     private void menuGerenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuGerenciaActionPerformed
         // TODO add your handling code here:
@@ -233,7 +224,6 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuItem btCadastroGerente;
     private javax.swing.JMenuItem btCardapio;
     private javax.swing.JMenuItem btConta;
-    private javax.swing.JMenuItem btFecharPedido;
     private javax.swing.JMenuItem btGerenciarCliente;
     private javax.swing.JMenuItem btGerenciarProduto;
     private javax.swing.JMenuItem btMeusPedidos;
