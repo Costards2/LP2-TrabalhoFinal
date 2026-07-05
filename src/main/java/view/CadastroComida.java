@@ -60,30 +60,30 @@ public class CadastroComida extends javax.swing.JFrame {
         labelTitulo.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         labelTitulo.setText("Cadastrar Comida");
         getContentPane().add(labelTitulo);
-        labelTitulo.setBounds(250, 90, 182, 27);
+        labelTitulo.setBounds(250, 90, 182, 32);
 
         labelNome.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelNome.setText("Nome:");
         getContentPane().add(labelNome);
-        labelNome.setBounds(180, 130, 40, 16);
+        labelNome.setBounds(180, 130, 40, 19);
 
         txtNome.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         getContentPane().add(txtNome);
-        txtNome.setBounds(240, 130, 250, 24);
+        txtNome.setBounds(240, 130, 250, 20);
 
         labelPreco.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelPreco.setText("Preço:");
         getContentPane().add(labelPreco);
-        labelPreco.setBounds(180, 180, 37, 16);
+        labelPreco.setBounds(180, 180, 37, 19);
 
         txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         getContentPane().add(txtPreco);
-        txtPreco.setBounds(240, 180, 250, 24);
+        txtPreco.setBounds(240, 180, 250, 20);
 
         labelDescricao.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelDescricao.setText("Descrição:");
         getContentPane().add(labelDescricao);
-        labelDescricao.setBounds(180, 220, 75, 16);
+        labelDescricao.setBounds(180, 220, 75, 19);
 
         jScrollPane1.setViewportView(txtDescricao);
 
@@ -93,12 +93,12 @@ public class CadastroComida extends javax.swing.JFrame {
         btSalvar.setText("Salvar");
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(300, 320, 76, 27);
+        btSalvar.setBounds(300, 320, 72, 23);
 
         labelIngredientes.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         labelIngredientes.setText("Ingredientes:");
         getContentPane().add(labelIngredientes);
-        labelIngredientes.setBounds(350, 220, 75, 16);
+        labelIngredientes.setBounds(350, 220, 75, 19);
 
         jScrollPane2.setViewportView(txtIngredientes);
 

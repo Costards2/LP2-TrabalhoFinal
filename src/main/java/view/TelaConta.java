@@ -148,15 +148,22 @@ public class TelaConta extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Item", "Quantidade", "Valor Unitário", "Total"
+                "Item", "Total"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.Integer.class, java.lang.Float.class, java.lang.Float.class
+                java.lang.String.class, java.lang.Float.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false
             };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
         jTable1.setShowGrid(false);
@@ -246,7 +253,7 @@ public class TelaConta extends javax.swing.JFrame {
         model.setRowCount(0);
         float total = 0;
         for (PedidoCliente p : c.getConta().getPedidos()) {
-            model.addRow(new Object[]{"Pedido #" + p.getId(), 1, p.getValorTotal(), p.getValorTotal()});
+            model.addRow(new Object[]{"Pedido #" + p.getId(), p.getValorTotal()});
             total += p.getValorTotal();
         }
         
@@ -269,6 +276,13 @@ public class TelaConta extends javax.swing.JFrame {
         }else if(clienteSelecionado.getConta().getValor() == 0) {
             JOptionPane.showMessageDialog(this, "Por favor, faça um pedido antes!", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
+        }
+        
+        for(PedidoCliente p : clienteSelecionado.getConta().getListaPedidos()) {
+            if(p.getStatusPedido().equals("Aberto")) {
+                JOptionPane.showMessageDialog(this, "Todos os pedidos devem ser entregues!", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         }
         
         JOptionPane.showMessageDialog(this, "Redirecionando para pagamento...");

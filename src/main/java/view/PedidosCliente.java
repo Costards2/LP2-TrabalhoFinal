@@ -31,8 +31,7 @@ public class PedidosCliente extends javax.swing.JFrame {
         this.restaurante = restaurante;
         initComponents();
         
-        // Configurações da Janela
-        this.setSize(900, 400); // Ajustado conforme seu novo initComponents
+        this.setSize(900, 400);
         this.setResizable(false);
         this.setLocationRelativeTo(null);
         
@@ -83,8 +82,6 @@ public class PedidosCliente extends javax.swing.JFrame {
                     }
                     if (itensStr.length() > 2) itensStr.setLength(itensStr.length() - 2);
                 }
-
-                // AQUI FOI ALTERADO: Agora passamos apenas as 4 colunas corretas!
                 model.addRow(new Object[]{
                     pedido.getId(),
                     itensStr.toString(),

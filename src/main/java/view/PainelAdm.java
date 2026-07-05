@@ -10,7 +10,7 @@ import model.PedidoCliente;
 
 /**
  *
- * @author Pichau
+ * @author Bruno
  */
 public class PainelAdm extends javax.swing.JFrame {
     
@@ -67,8 +67,6 @@ public class PainelAdm extends javax.swing.JFrame {
         // Define os textos dos Labels
         lblValorClientes.setText("Clientes: " + String.valueOf(qtdClientes));
         lblValorBonus.setText(String.format("Bônus total acumulado: " + "R$ %.2f", bonusTotal));
-        lblValorPedidosPendentes.setText("Pedidos pendentes: " + String.valueOf(pedidosPendentes));
-        lblValorPedidosConcluidos.setText("Pedidos concluídos: " + String.valueOf(pedidosConcluidos));
         lblValorComidas.setText("Comidas cadastradas: " + String.valueOf(qtdComidas));
         lblValorBebidas.setText("Bebidas cadastradas: " + String.valueOf(qtdBebidas));
 
@@ -91,10 +89,6 @@ public class PainelAdm extends javax.swing.JFrame {
         lblValorClientes = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         lblValorBonus = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
-        lblValorPedidosPendentes = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        lblValorPedidosConcluidos = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         lblValorComidas = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
@@ -114,7 +108,6 @@ public class PainelAdm extends javax.swing.JFrame {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(600, 600));
         setResizable(false);
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
@@ -130,31 +123,15 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel2.add(lblValorClientes);
 
         jPanel1.setPreferredSize(new java.awt.Dimension(100, 80));
-        jPanel1.setLayout(new java.awt.GridLayout());
+        jPanel1.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorBonus.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorBonus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblValorBonus.setText("Bônus total acumulado (R$)");
         jPanel1.add(lblValorBonus);
 
-        jPanel6.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel6.setLayout(new java.awt.GridLayout());
-
-        lblValorPedidosPendentes.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        lblValorPedidosPendentes.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblValorPedidosPendentes.setText("Pedidos pendentes");
-        jPanel6.add(lblValorPedidosPendentes);
-
-        jPanel3.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel3.setLayout(new java.awt.GridLayout());
-
-        lblValorPedidosConcluidos.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        lblValorPedidosConcluidos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblValorPedidosConcluidos.setText("Pedidos concluídos");
-        jPanel3.add(lblValorPedidosConcluidos);
-
         jPanel4.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel4.setLayout(new java.awt.GridLayout());
+        jPanel4.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorComidas.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorComidas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -162,7 +139,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel4.add(lblValorComidas);
 
         jPanel7.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel7.setLayout(new java.awt.GridLayout());
+        jPanel7.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorBebidas.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorBebidas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -170,7 +147,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel7.add(lblValorBebidas);
 
         jPanel8.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel8.setLayout(new java.awt.GridLayout());
+        jPanel8.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorFaturamento.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorFaturamento.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -186,9 +163,7 @@ public class PainelAdm extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, 588, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 588, Short.MAX_VALUE)
                     .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -204,16 +179,12 @@ public class PainelAdm extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
         pack();
@@ -246,10 +217,8 @@ public class PainelAdm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JLabel lblValorBebidas;
@@ -257,7 +226,5 @@ public class PainelAdm extends javax.swing.JFrame {
     private javax.swing.JLabel lblValorClientes;
     private javax.swing.JLabel lblValorComidas;
     private javax.swing.JLabel lblValorFaturamento;
-    private javax.swing.JLabel lblValorPedidosConcluidos;
-    private javax.swing.JLabel lblValorPedidosPendentes;
     // End of variables declaration//GEN-END:variables
 }

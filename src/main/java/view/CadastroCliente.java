@@ -26,7 +26,7 @@ public class CadastroCliente extends javax.swing.JFrame {
         this.restaurante = restaurante;
         initComponents();
         
-        this.setSize(700, 400); // Mantendo o tamanho solicitado
+        this.setSize(700, 400); 
         this.setResizable(false);           
         this.setLocationRelativeTo(null);
         
@@ -139,7 +139,6 @@ public class CadastroCliente extends javax.swing.JFrame {
             
             JOptionPane.showMessageDialog(this, "Cliente cadastrado com sucesso!");
             
-            // Limpa os campos
             txtNome.setText("");
             txtCpf.setText("");
             txtEmail.setText("");

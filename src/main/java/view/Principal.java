@@ -52,12 +52,10 @@ public class Principal extends javax.swing.JFrame {
         menuCliente = new javax.swing.JMenu();
         btCadastroCliente = new javax.swing.JMenuItem();
         btConta = new javax.swing.JMenuItem();
-        btFecharConta = new javax.swing.JMenuItem();
         btCardapio = new javax.swing.JMenuItem();
         btMeusPedidos = new javax.swing.JMenuItem();
         menuCozinha = new javax.swing.JMenu();
         btPedidosAbertos = new javax.swing.JMenuItem();
-        btFecharPedido = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -100,10 +98,6 @@ public class Principal extends javax.swing.JFrame {
         btConta.addActionListener(this::btContaActionPerformed);
         menuCliente.add(btConta);
 
-        btFecharConta.setText("Fechar Conta");
-        btFecharConta.addActionListener(this::btFecharContaActionPerformed);
-        menuCliente.add(btFecharConta);
-
         btCardapio.setText("Cardapio");
         btCardapio.addActionListener(this::btCardapioActionPerformed);
         menuCliente.add(btCardapio);
@@ -119,10 +113,6 @@ public class Principal extends javax.swing.JFrame {
         btPedidosAbertos.setText("Pedidos Abertos");
         btPedidosAbertos.addActionListener(this::btPedidosAbertosActionPerformed);
         menuCozinha.add(btPedidosAbertos);
-
-        btFecharPedido.setText("Fechar Pedido");
-        btFecharPedido.addActionListener(this::btFecharPedidoActionPerformed);
-        menuCozinha.add(btFecharPedido);
 
         jMenuBar1.add(menuCozinha);
 
@@ -163,11 +153,6 @@ public class Principal extends javax.swing.JFrame {
         new CadastroGerente(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btCadastroGerenteActionPerformed
 
-    private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharContaActionPerformed
-        // TODO add your handling code here:
-        new Pagamento(this.sistemaRestaurante).setVisible(true);
-    }//GEN-LAST:event_btFecharContaActionPerformed
-
     private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCardapioActionPerformed
         // TODO add your handling code here:
         new ViewCardapio(this.sistemaRestaurante).setVisible(true);
@@ -182,10 +167,6 @@ public class Principal extends javax.swing.JFrame {
         // TODO add your handling code here:
         new PedidosCozinha(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btPedidosAbertosActionPerformed
-
-    private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharPedidoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btFecharPedidoActionPerformed
 
     private void menuGerenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuGerenciaActionPerformed
         // TODO add your handling code here:
@@ -243,8 +224,6 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuItem btCadastroGerente;
     private javax.swing.JMenuItem btCardapio;
     private javax.swing.JMenuItem btConta;
-    private javax.swing.JMenuItem btFecharConta;
-    private javax.swing.JMenuItem btFecharPedido;
     private javax.swing.JMenuItem btGerenciarCliente;
     private javax.swing.JMenuItem btGerenciarProduto;
     private javax.swing.JMenuItem btMeusPedidos;

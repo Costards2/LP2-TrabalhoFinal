@@ -12,7 +12,7 @@ public class Restaurante {
     private Gerente gerente;
     private Cozinha cozinha;
 
-    private ArrayList<ItemCardapio> cardapio;
+    private ArrayList<ItemCardapio> cardapio; //obsoleto 
     private ArrayList<ItemComida> comidas;
     private ArrayList<ItemBebida> bebidas;
     private ArrayList<Mesa> mesas;
@@ -33,7 +33,7 @@ public class Restaurante {
         mesas = new ArrayList<>();
         clientesAtivos = new ArrayList<>();
 
-        // Cria automaticamente 10 mesas
+        // Cria 10 mesas
         for (int i = 1; i <= 10; i++) {
             Mesa mesa = new Mesa();
             mesa.setId(i);
