@@ -52,7 +52,6 @@ public class Principal extends javax.swing.JFrame {
         menuCliente = new javax.swing.JMenu();
         btCadastroCliente = new javax.swing.JMenuItem();
         btConta = new javax.swing.JMenuItem();
-        btFecharConta = new javax.swing.JMenuItem();
         btCardapio = new javax.swing.JMenuItem();
         btMeusPedidos = new javax.swing.JMenuItem();
         menuCozinha = new javax.swing.JMenu();
@@ -99,10 +98,6 @@ public class Principal extends javax.swing.JFrame {
         btConta.setText("Conta");
         btConta.addActionListener(this::btContaActionPerformed);
         menuCliente.add(btConta);
-
-        btFecharConta.setText("Fechar Conta");
-        btFecharConta.addActionListener(this::btFecharContaActionPerformed);
-        menuCliente.add(btFecharConta);
 
         btCardapio.setText("Cardapio");
         btCardapio.addActionListener(this::btCardapioActionPerformed);
@@ -162,11 +157,6 @@ public class Principal extends javax.swing.JFrame {
         // TODO add your handling code here:
         new CadastroGerente(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btCadastroGerenteActionPerformed
-
-    private void btFecharContaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharContaActionPerformed
-        // TODO add your handling code here:
-        new Pagamento(this.sistemaRestaurante).setVisible(true);
-    }//GEN-LAST:event_btFecharContaActionPerformed
 
     private void btCardapioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCardapioActionPerformed
         // TODO add your handling code here:
@@ -243,7 +233,6 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuItem btCadastroGerente;
     private javax.swing.JMenuItem btCardapio;
     private javax.swing.JMenuItem btConta;
-    private javax.swing.JMenuItem btFecharConta;
     private javax.swing.JMenuItem btFecharPedido;
     private javax.swing.JMenuItem btGerenciarCliente;
     private javax.swing.JMenuItem btGerenciarProduto;

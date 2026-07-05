@@ -12,7 +12,7 @@ import model.PedidoCliente;
 
 /**
  *
- * @author napol
+ * @author Guilherme
  */
 public class Pagamento extends javax.swing.JFrame {
     
