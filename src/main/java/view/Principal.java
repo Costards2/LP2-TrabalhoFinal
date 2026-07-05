@@ -45,6 +45,7 @@ public class Principal extends javax.swing.JFrame {
         menuGerencia = new javax.swing.JMenu();
         btCadastroComida = new javax.swing.JMenuItem();
         btCadastroBebida = new javax.swing.JMenuItem();
+        btGerenciarProduto = new javax.swing.JMenuItem();
         btCadastroGerente = new javax.swing.JMenuItem();
         menuCliente = new javax.swing.JMenu();
         btCadastroCliente = new javax.swing.JMenuItem();
@@ -68,6 +69,10 @@ public class Principal extends javax.swing.JFrame {
         btCadastroBebida.setText("Bebida");
         btCadastroBebida.addActionListener(this::btCadastroBebidaActionPerformed);
         menuGerencia.add(btCadastroBebida);
+
+        btGerenciarProduto.setText("Gerenciar Produtos");
+        btGerenciarProduto.addActionListener(this::btGerenciarProdutoActionPerformed);
+        menuGerencia.add(btGerenciarProduto);
 
         btCadastroGerente.setText("Gerente");
         btCadastroGerente.addActionListener(this::btCadastroGerenteActionPerformed);
@@ -117,11 +122,11 @@ public class Principal extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 600, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 277, Short.MAX_VALUE)
+            .addGap(0, 420, Short.MAX_VALUE)
         );
 
         pack();
@@ -160,6 +165,7 @@ public class Principal extends javax.swing.JFrame {
 
     private void btMeusPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btMeusPedidosActionPerformed
         // TODO add your handling code here:
+        new PedidosCliente(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btMeusPedidosActionPerformed
 
     private void btPedidosAbertosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPedidosAbertosActionPerformed
@@ -179,6 +185,11 @@ public class Principal extends javax.swing.JFrame {
         // TODO add your handling code here:
         new TelaConta(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btContaActionPerformed
+
+    private void btGerenciarProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btGerenciarProdutoActionPerformed
+        // TODO add your handling code here:
+        new GerenciarProduto(this.sistemaRestaurante).setVisible(true);
+    }//GEN-LAST:event_btGerenciarProdutoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -214,6 +225,7 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuItem btConta;
     private javax.swing.JMenuItem btFecharConta;
     private javax.swing.JMenuItem btFecharPedido;
+    private javax.swing.JMenuItem btGerenciarProduto;
     private javax.swing.JMenuItem btMeusPedidos;
     private javax.swing.JMenuItem btPedidosAbertos;
     private javax.swing.JMenuBar jMenuBar1;
