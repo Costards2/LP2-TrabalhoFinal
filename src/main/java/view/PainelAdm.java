@@ -10,7 +10,7 @@ import model.PedidoCliente;
 
 /**
  *
- * @author Pichau
+ * @author Bruno
  */
 public class PainelAdm extends javax.swing.JFrame {
     
@@ -114,7 +114,6 @@ public class PainelAdm extends javax.swing.JFrame {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(600, 600));
         setResizable(false);
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
@@ -130,7 +129,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel2.add(lblValorClientes);
 
         jPanel1.setPreferredSize(new java.awt.Dimension(100, 80));
-        jPanel1.setLayout(new java.awt.GridLayout());
+        jPanel1.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorBonus.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorBonus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -138,7 +137,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel1.add(lblValorBonus);
 
         jPanel6.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel6.setLayout(new java.awt.GridLayout());
+        jPanel6.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorPedidosPendentes.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorPedidosPendentes.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -146,7 +145,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel6.add(lblValorPedidosPendentes);
 
         jPanel3.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel3.setLayout(new java.awt.GridLayout());
+        jPanel3.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorPedidosConcluidos.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorPedidosConcluidos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -154,7 +153,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel3.add(lblValorPedidosConcluidos);
 
         jPanel4.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel4.setLayout(new java.awt.GridLayout());
+        jPanel4.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorComidas.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorComidas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -162,7 +161,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel4.add(lblValorComidas);
 
         jPanel7.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel7.setLayout(new java.awt.GridLayout());
+        jPanel7.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorBebidas.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorBebidas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -170,7 +169,7 @@ public class PainelAdm extends javax.swing.JFrame {
         jPanel7.add(lblValorBebidas);
 
         jPanel8.setPreferredSize(new java.awt.Dimension(496, 50));
-        jPanel8.setLayout(new java.awt.GridLayout());
+        jPanel8.setLayout(new java.awt.GridLayout(1, 0));
 
         lblValorFaturamento.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblValorFaturamento.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);

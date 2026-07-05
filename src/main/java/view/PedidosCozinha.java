@@ -13,7 +13,7 @@ import model.ItemPedido;
 
 /**
  *
- * @author Pichau
+ * @author Bruno
  */
 public class PedidosCozinha extends javax.swing.JFrame {
     

@@ -14,7 +14,7 @@ import model.ItemPedido;
 
 /**
  * Tela de visualização do cardápio e realização de pedidos.
- * @author costard
+ * @author Costard
  */
 public class ViewCardapio extends javax.swing.JFrame {
     
@@ -42,7 +42,7 @@ public class ViewCardapio extends javax.swing.JFrame {
     }
 
     private void configurarPropriedadesTabelas() {
-        jTable2.getTableHeader().setReorderingAllowed(false);
+        tabelaComidas.getTableHeader().setReorderingAllowed(false);
         jTable3.getTableHeader().setReorderingAllowed(false);
         jTable5.getTableHeader().setReorderingAllowed(false);
     }
@@ -50,7 +50,7 @@ public class ViewCardapio extends javax.swing.JFrame {
     private void carregarDadosCardapio() {
         if (restaurante == null) return;
 
-        DefaultTableModel modeloComidas = (DefaultTableModel) jTable2.getModel();
+        DefaultTableModel modeloComidas = (DefaultTableModel) tabelaComidas.getModel();
         modeloComidas.setRowCount(0); 
         for (model.ItemComida comida : restaurante.getComidas()) {
             modeloComidas.addRow(new Object[]{
@@ -103,8 +103,8 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
-        jScrollPane4 = new javax.swing.JScrollPane();
+        tabelaComidas = new javax.swing.JTable();
+        tabelaBebidas = new javax.swing.JScrollPane();
         jTable3 = new javax.swing.JTable();
         jSpinner1 = new javax.swing.JSpinner();
         jLabel2 = new javax.swing.JLabel();
@@ -145,7 +145,7 @@ public class ViewCardapio extends javax.swing.JFrame {
 
         jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaComidas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -164,7 +164,7 @@ public class ViewCardapio extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable2);
+        jScrollPane1.setViewportView(tabelaComidas);
 
         getContentPane().add(jScrollPane1);
         jScrollPane1.setBounds(10, 100, 610, 222);
@@ -188,10 +188,10 @@ public class ViewCardapio extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane4.setViewportView(jTable3);
+        tabelaBebidas.setViewportView(jTable3);
 
-        getContentPane().add(jScrollPane4);
-        jScrollPane4.setBounds(660, 100, 610, 222);
+        getContentPane().add(tabelaBebidas);
+        tabelaBebidas.setBounds(660, 100, 610, 222);
 
         jSpinner1.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
         getContentPane().add(jSpinner1);
@@ -278,7 +278,7 @@ public class ViewCardapio extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        int[] linhasComidas = jTable2.getSelectedRows();
+        int[] linhasComidas = tabelaComidas.getSelectedRows();
         int[] linhasBebidas = jTable3.getSelectedRows();
         
         if (linhasComidas.length == 0 && linhasBebidas.length == 0) {
@@ -290,8 +290,8 @@ public class ViewCardapio extends javax.swing.JFrame {
         DefaultTableModel carrinhoModel = (DefaultTableModel) jTable5.getModel();
 
         for (int linha : linhasComidas) {
-            double preco = Double.parseDouble(jTable2.getValueAt(linha, 3).toString().replaceAll("[^0-9,.]", "").replace(",", "."));
-            carrinhoModel.addRow(new Object[]{jTable2.getValueAt(linha, 0), String.format("R$ %.2f", preco), quantidade, String.format("R$ %.2f", preco * quantidade)});
+            double preco = Double.parseDouble(tabelaComidas.getValueAt(linha, 3).toString().replaceAll("[^0-9,.]", "").replace(",", "."));
+            carrinhoModel.addRow(new Object[]{tabelaComidas.getValueAt(linha, 0), String.format("R$ %.2f", preco), quantidade, String.format("R$ %.2f", preco * quantidade)});
             valorTotalPedido += (preco * quantidade);
         }
 
@@ -302,7 +302,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         }
 
         jLabel3.setText(String.format("Total Pedido: R$ %.2f", valorTotalPedido));
-        jTable2.clearSelection();
+        tabelaComidas.clearSelection();
         jTable3.clearSelection();
         jSpinner1.setValue(1);
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -422,13 +422,13 @@ public class ViewCardapio extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
     private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JTable jTable2;
     private javax.swing.JTable jTable3;
     private javax.swing.JTable jTable4;
     private javax.swing.JTable jTable5;
+    private javax.swing.JScrollPane tabelaBebidas;
+    private javax.swing.JTable tabelaComidas;
     // End of variables declaration//GEN-END:variables
 }
