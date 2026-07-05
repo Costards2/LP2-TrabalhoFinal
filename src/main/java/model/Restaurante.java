@@ -19,6 +19,8 @@ public class Restaurante {
     private ArrayList<Cliente> clientesAtivos;
     
     private int idPedidos;
+    
+    private float faturamentoTotal = 0.0f;
 
     public Restaurante(Gerente gerente, Cozinha cozinha) {
         this.gerente = gerente;
@@ -194,7 +196,8 @@ public class Restaurante {
             cliente.getConta().setBonusUsado(0.0f);
         }
         
-        cliente.getConta().fecharConta(cliente);
+        float valorPago = cliente.getConta().fecharConta(cliente);
+        this.faturamentoTotal += valorPago;
     }
 
     /* =========================
@@ -255,5 +258,9 @@ public class Restaurante {
 
     public void setClientesAtivos(ArrayList<Cliente> clientesAtivos) {
         this.clientesAtivos = clientesAtivos;
+    }
+    
+    public float getFaturamentoTotal() {
+        return this.faturamentoTotal;
     }
 }

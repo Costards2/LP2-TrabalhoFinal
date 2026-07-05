@@ -43,10 +43,12 @@ public class Principal extends javax.swing.JFrame {
 
         jMenuBar1 = new javax.swing.JMenuBar();
         menuGerencia = new javax.swing.JMenu();
+        btPainelAdm = new javax.swing.JMenuItem();
+        btCadastroGerente = new javax.swing.JMenuItem();
         btCadastroComida = new javax.swing.JMenuItem();
         btCadastroBebida = new javax.swing.JMenuItem();
         btGerenciarProduto = new javax.swing.JMenuItem();
-        btCadastroGerente = new javax.swing.JMenuItem();
+        btGerenciarCliente = new javax.swing.JMenuItem();
         menuCliente = new javax.swing.JMenu();
         btCadastroCliente = new javax.swing.JMenuItem();
         btConta = new javax.swing.JMenuItem();
@@ -62,6 +64,14 @@ public class Principal extends javax.swing.JFrame {
         menuGerencia.setText("Gerência");
         menuGerencia.addActionListener(this::menuGerenciaActionPerformed);
 
+        btPainelAdm.setText("Painel");
+        btPainelAdm.addActionListener(this::btPainelAdmActionPerformed);
+        menuGerencia.add(btPainelAdm);
+
+        btCadastroGerente.setText("Gerente");
+        btCadastroGerente.addActionListener(this::btCadastroGerenteActionPerformed);
+        menuGerencia.add(btCadastroGerente);
+
         btCadastroComida.setText("Comida");
         btCadastroComida.addActionListener(this::btCadastroComidaActionPerformed);
         menuGerencia.add(btCadastroComida);
@@ -74,9 +84,9 @@ public class Principal extends javax.swing.JFrame {
         btGerenciarProduto.addActionListener(this::btGerenciarProdutoActionPerformed);
         menuGerencia.add(btGerenciarProduto);
 
-        btCadastroGerente.setText("Gerente");
-        btCadastroGerente.addActionListener(this::btCadastroGerenteActionPerformed);
-        menuGerencia.add(btCadastroGerente);
+        btGerenciarCliente.setText("Gerenciar Clientes");
+        btGerenciarCliente.addActionListener(this::btGerenciarClienteActionPerformed);
+        menuGerencia.add(btGerenciarCliente);
 
         jMenuBar1.add(menuGerencia);
 
@@ -191,6 +201,16 @@ public class Principal extends javax.swing.JFrame {
         new GerenciarProduto(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btGerenciarProdutoActionPerformed
 
+    private void btGerenciarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btGerenciarClienteActionPerformed
+        // TODO add your handling code here:
+        new GerenciarCliente(this.sistemaRestaurante).setVisible(true);
+    }//GEN-LAST:event_btGerenciarClienteActionPerformed
+
+    private void btPainelAdmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPainelAdmActionPerformed
+        // TODO add your handling code here:
+        new PainelAdm(this.sistemaRestaurante).setVisible(true);
+    }//GEN-LAST:event_btPainelAdmActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -225,8 +245,10 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuItem btConta;
     private javax.swing.JMenuItem btFecharConta;
     private javax.swing.JMenuItem btFecharPedido;
+    private javax.swing.JMenuItem btGerenciarCliente;
     private javax.swing.JMenuItem btGerenciarProduto;
     private javax.swing.JMenuItem btMeusPedidos;
+    private javax.swing.JMenuItem btPainelAdm;
     private javax.swing.JMenuItem btPedidosAbertos;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenu menuCliente;
