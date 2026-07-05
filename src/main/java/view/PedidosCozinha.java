@@ -61,7 +61,15 @@ public class PedidosCozinha extends javax.swing.JFrame {
             new String [] {
                 "ID do pedido", "Itens", "Status"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tabelaPedidos);
 
         ButtonAtualizarStatus.setText("Entregar pedido / Atualizar status");
