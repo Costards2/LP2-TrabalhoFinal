@@ -128,19 +128,19 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel1.setText("Cardápio");
         jLabel1.setToolTipText("");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(568, 16, 160, 42);
+        jLabel1.setBounds(570, 20, 160, 47);
 
         jLabel4.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Bebidas");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(660, 60, 620, 28);
+        jLabel4.setBounds(630, 60, 620, 32);
 
         jLabel5.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Comidas");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(10, 60, 620, 28);
+        jLabel5.setBounds(10, 60, 620, 32);
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -156,7 +156,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable2);
 
         getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(10, 100, 610, 222);
+        jScrollPane1.setBounds(50, 100, 570, 222);
 
         jTable3.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -172,23 +172,23 @@ public class ViewCardapio extends javax.swing.JFrame {
         jScrollPane4.setViewportView(jTable3);
 
         getContentPane().add(jScrollPane4);
-        jScrollPane4.setBounds(660, 100, 610, 222);
+        jScrollPane4.setBounds(680, 100, 540, 222);
 
         jSpinner1.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
         getContentPane().add(jSpinner1);
-        jSpinner1.setBounds(130, 340, 129, 22);
+        jSpinner1.setBounds(160, 330, 129, 26);
 
         jLabel2.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
-        jLabel2.setText("Cliente");
+        jLabel2.setText("Cliente:");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(620, 340, 114, 22);
+        jLabel2.setBounds(680, 330, 114, 24);
 
-        jButton1.setBackground(new java.awt.Color(51, 255, 255));
+        jButton1.setBackground(new java.awt.Color(51, 51, 51));
         jButton1.setFont(new java.awt.Font("Liberation Sans", 1, 15)); // NOI18N
         jButton1.setText("Adicionar ao pedido");
         jButton1.addActionListener(this::jButton1ActionPerformed);
         getContentPane().add(jButton1);
-        jButton1.setBounds(270, 340, 230, 20);
+        jButton1.setBounds(400, 330, 220, 30);
 
         jTable4.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -216,7 +216,7 @@ public class ViewCardapio extends javax.swing.JFrame {
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel7.setText("Meu carrinho");
         getContentPane().add(jLabel7);
-        jLabel7.setBounds(10, 370, 1270, 28);
+        jLabel7.setBounds(50, 370, 1270, 32);
 
         jTable5.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -229,30 +229,31 @@ public class ViewCardapio extends javax.swing.JFrame {
         jScrollPane6.setViewportView(jTable5);
 
         getContentPane().add(jScrollPane6);
-        jScrollPane6.setBounds(10, 410, 1260, 200);
+        jScrollPane6.setBounds(50, 410, 1160, 200);
 
         jLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("Total: R$ 0,00");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(560, 620, 160, 28);
+        jLabel3.setBounds(470, 620, 340, 32);
 
-        jButton2.setBackground(new java.awt.Color(51, 255, 51));
+        jButton2.setBackground(new java.awt.Color(51, 51, 51));
         jButton2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("Fazer pedido");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         getContentPane().add(jButton2);
-        jButton2.setBounds(520, 660, 240, 34);
+        jButton2.setBounds(520, 660, 240, 43);
 
         jLabel8.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel8.setText("Quantidade:");
         getContentPane().add(jLabel8);
-        jLabel8.setBounds(20, 340, 114, 22);
+        jLabel8.setBounds(50, 330, 114, 24);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
         getContentPane().add(jComboBox1);
-        jComboBox1.setBounds(740, 340, 230, 22);
+        jComboBox1.setBounds(760, 330, 230, 26);
 
         pack();
         setLocationRelativeTo(null);

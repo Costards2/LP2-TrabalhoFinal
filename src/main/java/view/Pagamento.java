@@ -53,7 +53,7 @@ public class Pagamento extends javax.swing.JFrame {
     private void inicializarTela() {
         initComponents();
         
-        this.setSize(900, 600);              
+                  
         this.setResizable(false);            
         this.setLocationRelativeTo(null);
         
@@ -153,30 +153,30 @@ public class Pagamento extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         jLabel1.setText("Pagamento");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(145, 48, 129, 28);
+        jLabel1.setBounds(300, 70, 115, 27);
         getContentPane().add(cmbCliente);
-        cmbCliente.setBounds(89, 119, 228, 22);
+        cmbCliente.setBounds(240, 140, 228, 26);
 
         jLabel2.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
         jLabel2.setText("Cliente:");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(90, 93, 195, 22);
+        jLabel2.setBounds(240, 120, 195, 21);
 
         btConcluir.setText("Efetuar pagamento");
         btConcluir.addActionListener(this::btConcluirActionPerformed);
         getContentPane().add(btConcluir);
-        btConcluir.setBounds(120, 250, 160, 22);
+        btConcluir.setBounds(270, 320, 160, 27);
         getContentPane().add(cmbFormaPagamento);
-        cmbFormaPagamento.setBounds(89, 183, 228, 22);
+        cmbFormaPagamento.setBounds(240, 210, 228, 26);
 
         jLabel4.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
         jLabel4.setText("Forma de Pagamento:");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(87, 156, 195, 22);
+        jLabel4.setBounds(240, 180, 195, 21);
 
         lblTotal.setText("Total a pagar: R$0,00");
         getContentPane().add(lblTotal);
-        lblTotal.setBounds(90, 220, 230, 16);
+        lblTotal.setBounds(240, 250, 230, 16);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents

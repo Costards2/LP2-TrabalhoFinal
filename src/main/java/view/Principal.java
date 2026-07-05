@@ -54,7 +54,6 @@ public class Principal extends javax.swing.JFrame {
         btMeusPedidos = new javax.swing.JMenuItem();
         menuCozinha = new javax.swing.JMenu();
         btPedidosAbertos = new javax.swing.JMenuItem();
-        btFecharPedido = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -104,10 +103,6 @@ public class Principal extends javax.swing.JFrame {
         btPedidosAbertos.setText("Pedidos Abertos");
         btPedidosAbertos.addActionListener(this::btPedidosAbertosActionPerformed);
         menuCozinha.add(btPedidosAbertos);
-
-        btFecharPedido.setText("Fechar Pedido");
-        btFecharPedido.addActionListener(this::btFecharPedidoActionPerformed);
-        menuCozinha.add(btFecharPedido);
 
         jMenuBar1.add(menuCozinha);
 
@@ -167,10 +162,6 @@ public class Principal extends javax.swing.JFrame {
         new PedidosCozinha(this.sistemaRestaurante).setVisible(true);
     }//GEN-LAST:event_btPedidosAbertosActionPerformed
 
-    private void btFecharPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFecharPedidoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btFecharPedidoActionPerformed
-
     private void menuGerenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuGerenciaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_menuGerenciaActionPerformed
@@ -191,7 +182,7 @@ public class Principal extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Windows".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
@@ -213,7 +204,6 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuItem btCardapio;
     private javax.swing.JMenuItem btConta;
     private javax.swing.JMenuItem btFecharConta;
-    private javax.swing.JMenuItem btFecharPedido;
     private javax.swing.JMenuItem btMeusPedidos;
     private javax.swing.JMenuItem btPedidosAbertos;
     private javax.swing.JMenuBar jMenuBar1;
