@@ -55,13 +55,13 @@ public class CadastroBebida extends javax.swing.JFrame {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Cadastrar Bebida");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(260, 90, 174, 27);
+        jLabel1.setBounds(260, 90, 174, 32);
 
         jLabel2.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel2.setText("Nome:");
         jLabel2.setAlignmentY(0.0F);
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(190, 140, 50, 16);
+        jLabel2.setBounds(190, 140, 50, 19);
 
         txtNome.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         txtNome.addActionListener(this::txtNomeActionPerformed);
@@ -71,7 +71,7 @@ public class CadastroBebida extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel3.setText("Preço:");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(190, 190, 50, 16);
+        jLabel3.setBounds(190, 190, 50, 19);
 
         txtFornecedor.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         txtFornecedor.addActionListener(this::txtFornecedorActionPerformed);
@@ -81,7 +81,7 @@ public class CadastroBebida extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel4.setText("Fornecedor: ");
         getContentPane().add(jLabel4);
-        jLabel4.setBounds(190, 230, 90, 16);
+        jLabel4.setBounds(190, 230, 90, 19);
 
         btSalvar.setBackground(new java.awt.Color(102, 102, 102));
         btSalvar.setText("Salvar");
