@@ -83,11 +83,11 @@ public class CadastroBebida extends javax.swing.JFrame {
         getContentPane().add(jLabel4);
         jLabel4.setBounds(190, 230, 90, 16);
 
-        btSalvar.setBackground(new java.awt.Color(102, 102, 102));
+        btSalvar.setBackground(new java.awt.Color(51, 51, 51));
         btSalvar.setText("Salvar");
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(300, 320, 90, 30);
+        btSalvar.setBounds(300, 320, 90, 27);
 
         txtPreco.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         txtPreco.addActionListener(this::txtPrecoActionPerformed);

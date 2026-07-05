@@ -73,7 +73,7 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo.setText("Cadastro do Cliente");
         titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo);
-        titulo.setBounds(250, 90, 197, 32);
+        titulo.setBounds(250, 90, 197, 27);
 
         txtNome.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         txtNome.addActionListener(this::txtNomeActionPerformed);
@@ -85,7 +85,7 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo1.setText("Nome:");
         titulo1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo1);
-        titulo1.setBounds(180, 140, 50, 24);
+        titulo1.setBounds(180, 140, 50, 21);
 
         txtCpf.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         txtCpf.addActionListener(this::txtCpfActionPerformed);
@@ -97,7 +97,7 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo2.setText("CPF:");
         titulo2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo2);
-        titulo2.setBounds(180, 200, 40, 24);
+        titulo2.setBounds(180, 200, 40, 21);
 
         txtEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         txtEmail.addActionListener(this::txtEmailActionPerformed);
@@ -109,14 +109,14 @@ public class CadastroCliente extends javax.swing.JFrame {
         titulo3.setText("Email:");
         titulo3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().add(titulo3);
-        titulo3.setBounds(180, 270, 49, 24);
+        titulo3.setBounds(180, 270, 42, 21);
 
         btSalvar.setBackground(new java.awt.Color(51, 51, 51));
         btSalvar.setText("Salvar");
         btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btSalvar.addActionListener(this::btSalvarActionPerformed);
         getContentPane().add(btSalvar);
-        btSalvar.setBounds(290, 330, 90, 30);
+        btSalvar.setBounds(290, 320, 90, 30);
         getContentPane().add(jLabel2);
         jLabel2.setBounds(330, 50, 0, 0);
 

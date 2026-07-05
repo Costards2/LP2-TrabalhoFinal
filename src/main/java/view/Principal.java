@@ -5,6 +5,7 @@
 package view;
 
 
+import javax.swing.JFrame;
 import model.Cozinha;
 import model.Gerente;
 import model.Restaurante;
@@ -30,6 +31,8 @@ public class Principal extends javax.swing.JFrame {
         cozinhaCentral = new model.Cozinha();
         gerenteSistema = new model.Gerente("Admin", "000.000.000-00", "admin@restaurante.com", "123");
         sistemaRestaurante = new model.Restaurante(gerenteSistema, cozinhaCentral);
+        
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     /**
@@ -66,15 +69,15 @@ public class Principal extends javax.swing.JFrame {
         btPainelAdm.addActionListener(this::btPainelAdmActionPerformed);
         menuGerencia.add(btPainelAdm);
 
-        btCadastroGerente.setText("Gerente");
+        btCadastroGerente.setText("Cadastrar Gerente");
         btCadastroGerente.addActionListener(this::btCadastroGerenteActionPerformed);
         menuGerencia.add(btCadastroGerente);
 
-        btCadastroComida.setText("Comida");
+        btCadastroComida.setText("Cadastrar Comida");
         btCadastroComida.addActionListener(this::btCadastroComidaActionPerformed);
         menuGerencia.add(btCadastroComida);
 
-        btCadastroBebida.setText("Bebida");
+        btCadastroBebida.setText("Cadastrar Bebida");
         btCadastroBebida.addActionListener(this::btCadastroBebidaActionPerformed);
         menuGerencia.add(btCadastroBebida);
 
@@ -110,7 +113,7 @@ public class Principal extends javax.swing.JFrame {
 
         menuCozinha.setText("Cozinha");
 
-        btPedidosAbertos.setText("Pedidos Abertos");
+        btPedidosAbertos.setText("Pedidos");
         btPedidosAbertos.addActionListener(this::btPedidosAbertosActionPerformed);
         menuCozinha.add(btPedidosAbertos);
 
@@ -203,7 +206,7 @@ public class Principal extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Windows".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }

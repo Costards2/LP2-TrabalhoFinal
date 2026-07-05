@@ -22,7 +22,7 @@
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="btCadastroGerente">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Gerente"/>
+                <Property name="text" type="java.lang.String" value="Cadastrar Gerente"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btCadastroGerenteActionPerformed"/>
@@ -30,7 +30,7 @@
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="btCadastroComida">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Comida"/>
+                <Property name="text" type="java.lang.String" value="Cadastrar Comida"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btCadastroComidaActionPerformed"/>
@@ -38,7 +38,7 @@
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="btCadastroBebida">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Bebida"/>
+                <Property name="text" type="java.lang.String" value="Cadastrar Bebida"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btCadastroBebidaActionPerformed"/>
@@ -108,7 +108,7 @@
           <SubComponents>
             <MenuItem class="javax.swing.JMenuItem" name="btPedidosAbertos">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Pedidos Abertos"/>
+                <Property name="text" type="java.lang.String" value="Pedidos"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btPedidosAbertosActionPerformed"/>

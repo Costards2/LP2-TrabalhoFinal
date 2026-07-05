@@ -53,7 +53,7 @@ public class Pagamento extends javax.swing.JFrame {
     private void inicializarTela() {
         initComponents();
         
-                  
+        this.setSize(700, 400);         
         this.setResizable(false);            
         this.setLocationRelativeTo(null);
         
@@ -61,9 +61,7 @@ public class Pagamento extends javax.swing.JFrame {
         configurarComboBoxes();
     }
     
-    public void preencheCli(){
-
-    }
+    
     
     // Configura as opções dos menus suspensos
     private void configurarComboBoxes() {
@@ -165,7 +163,7 @@ public class Pagamento extends javax.swing.JFrame {
         btConcluir.setText("Efetuar pagamento");
         btConcluir.addActionListener(this::btConcluirActionPerformed);
         getContentPane().add(btConcluir);
-        btConcluir.setBounds(270, 320, 160, 27);
+        btConcluir.setBounds(280, 300, 160, 27);
         getContentPane().add(cmbFormaPagamento);
         cmbFormaPagamento.setBounds(240, 210, 228, 26);
 
