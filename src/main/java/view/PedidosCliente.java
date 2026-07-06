@@ -63,10 +63,10 @@ public class PedidosCliente extends javax.swing.JFrame {
     }
 
     private void atualizarTabelaPedidos() {
-        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        DefaultTableModel model = (DefaultTableModel) tabelaPedidosCliente.getModel();
         model.setRowCount(0); // Limpa a tabela antes de atualizar
 
-        // SEGURANÇA: Só atualiza se o item selecionado for realmente um Cliente
+        // Só atualiza se o item selecionado for realmente um Cliente
         if (!(selCliente.getSelectedItem() instanceof Cliente)) {
             return;
         }
@@ -97,7 +97,6 @@ public class PedidosCliente extends javax.swing.JFrame {
             javax.swing.JLabel lblFundo = new javax.swing.JLabel();
             ImageIcon referencia = new ImageIcon("src/main/java/view/Images/default.png");
             if (referencia.getIconWidth() > 0) {
-                // Ajustado para o novo tamanho da sua janela (900x400)
                 Image img = referencia.getImage().getScaledInstance(900, 400, Image.SCALE_SMOOTH);
                 lblFundo.setIcon(new ImageIcon(img));
             }
@@ -122,7 +121,7 @@ public class PedidosCliente extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         selCliente = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tabelaPedidosCliente = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -136,7 +135,7 @@ public class PedidosCliente extends javax.swing.JFrame {
         selCliente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         selCliente.addActionListener(this::selClienteActionPerformed);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaPedidosCliente.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -155,7 +154,7 @@ public class PedidosCliente extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tabelaPedidosCliente);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -226,7 +225,7 @@ public class PedidosCliente extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JComboBox<Object > selCliente;
+    private javax.swing.JTable tabelaPedidosCliente;
     // End of variables declaration//GEN-END:variables
 }

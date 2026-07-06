@@ -54,16 +54,15 @@ public class GerenciarProduto extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tabelaComidas = new javax.swing.JTable();
         buttonIncluirC = new javax.swing.JButton();
         buttonExcluirC = new javax.swing.JButton();
         buttonIncluirB = new javax.swing.JButton();
         buttonExcluirB = new javax.swing.JButton();
         jScrollPane4 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        tabelaBebidas = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(850, 650));
 
         jLabel1.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -75,7 +74,7 @@ public class GerenciarProduto extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
         jLabel3.setText("Bebidas");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaComidas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -94,7 +93,7 @@ public class GerenciarProduto extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane3.setViewportView(jTable1);
+        jScrollPane3.setViewportView(tabelaComidas);
 
         buttonIncluirC.setText("Incluir");
         buttonIncluirC.addActionListener(this::buttonIncluirCActionPerformed);
@@ -108,7 +107,7 @@ public class GerenciarProduto extends javax.swing.JFrame {
         buttonExcluirB.setText("Excluir");
         buttonExcluirB.addActionListener(this::buttonExcluirBActionPerformed);
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaBebidas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
                 {null, null, null},
@@ -119,7 +118,7 @@ public class GerenciarProduto extends javax.swing.JFrame {
                 "Nome", "Fornecedor", "Preço"
             }
         ));
-        jScrollPane4.setViewportView(jTable2);
+        jScrollPane4.setViewportView(tabelaBebidas);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -192,13 +191,13 @@ public class GerenciarProduto extends javax.swing.JFrame {
 
     private void buttonExcluirCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonExcluirCActionPerformed
         // TODO add your handling code here:
-        int linhaSelecionada = jTable1.getSelectedRow();
+        int linhaSelecionada = tabelaComidas.getSelectedRow();
         if (linhaSelecionada == -1) {
             JOptionPane.showMessageDialog(this, "Selecione uma comida na tabela para excluir.", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
-        String nomeComida = (String) jTable1.getValueAt(linhaSelecionada, 0);
+        String nomeComida = (String) tabelaComidas.getValueAt(linhaSelecionada, 0);
         int confirmacao = JOptionPane.showConfirmDialog(this, "Deseja realmente excluir a comida '" + nomeComida + "'?", "Confirmação", JOptionPane.YES_NO_OPTION);
         
         if (confirmacao == JOptionPane.YES_OPTION) {
@@ -225,13 +224,13 @@ public class GerenciarProduto extends javax.swing.JFrame {
 
     private void buttonExcluirBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonExcluirBActionPerformed
         // TODO add your handling code here:
-        int linhaSelecionada = jTable2.getSelectedRow();
+        int linhaSelecionada = tabelaBebidas.getSelectedRow();
         if (linhaSelecionada == -1) {
             JOptionPane.showMessageDialog(this, "Selecione uma bebida na tabela para excluir.", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
-        String nomeBebida = (String) jTable2.getValueAt(linhaSelecionada, 0);
+        String nomeBebida = (String) tabelaBebidas.getValueAt(linhaSelecionada, 0);
         int confirmacao = JOptionPane.showConfirmDialog(this, "Deseja realmente excluir a bebida '" + nomeBebida + "'?", "Confirmação", JOptionPane.YES_NO_OPTION);
         
         if (confirmacao == JOptionPane.YES_OPTION) {
@@ -284,15 +283,15 @@ public class GerenciarProduto extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
+    private javax.swing.JTable tabelaBebidas;
+    private javax.swing.JTable tabelaComidas;
     // End of variables declaration//GEN-END:variables
 
     private void carregarTabelas() {
         if (restaurante == null) return;
 
-        // Tabela 1 representa as comidas (Você tinha referenciado jTable4 antes)
-        DefaultTableModel modeloComidas = (DefaultTableModel) jTable1.getModel();
+        // Tabela 1 representa as comidas
+        DefaultTableModel modeloComidas = (DefaultTableModel) tabelaComidas.getModel();
         modeloComidas.setRowCount(0); 
         for (Object obj : restaurante.getComidas()) {
             ItemComida comida = (ItemComida) obj;
@@ -305,7 +304,7 @@ public class GerenciarProduto extends javax.swing.JFrame {
         }
         
         // Tabela 2 representa as bebidas
-        DefaultTableModel modeloBebidas = (DefaultTableModel) jTable2.getModel();
+        DefaultTableModel modeloBebidas = (DefaultTableModel) tabelaBebidas.getModel();
         modeloBebidas.setRowCount(0); 
         for (Object obj : restaurante.getBebidas()) {
             ItemBebida bebida = (ItemBebida) obj;

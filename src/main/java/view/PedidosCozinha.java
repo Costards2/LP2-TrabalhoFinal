@@ -26,7 +26,6 @@ public class PedidosCozinha extends javax.swing.JFrame {
      */
     public PedidosCozinha(Restaurante restaurante) {
         initComponents();
-        
         this.restaurante = restaurante;
         atualizarTabela();
     }
@@ -42,7 +41,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
 
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tabelaPedidos = new javax.swing.JTable();
+        tabelaPedidosCozinha = new javax.swing.JTable();
         ButtonAtualizarStatus = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -51,7 +50,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Pedidos da cozinha");
 
-        tabelaPedidos.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaPedidosCozinha.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
                 {null, null, null},
@@ -70,7 +69,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(tabelaPedidos);
+        jScrollPane1.setViewportView(tabelaPedidosCozinha);
 
         ButtonAtualizarStatus.setText("Entregar pedido / Atualizar status");
         ButtonAtualizarStatus.addActionListener(this::ButtonAtualizarStatusActionPerformed);
@@ -109,7 +108,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
 
     private void ButtonAtualizarStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonAtualizarStatusActionPerformed
         // TODO add your handling code here:
-        int linhaSelecionada = tabelaPedidos.getSelectedRow();
+        int linhaSelecionada = tabelaPedidosCozinha.getSelectedRow();
 
         // Verifica se alguma linha foi clicada
         if (linhaSelecionada == -1) {
@@ -118,7 +117,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
         }
 
         // Pega o ID da coluna 0
-        int idPedido = (int) tabelaPedidos.getValueAt(linhaSelecionada, 0);
+        int idPedido = (int) tabelaPedidosCozinha.getValueAt(linhaSelecionada, 0);
 
         // Busca o pedido real na estrutura de dados
         PedidoCliente pedido = buscarPedidoPorId(idPedido);
@@ -129,7 +128,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
                 return;
             }
 
-            // Atualiza o objeto. (Lembre-se de criar o método setStatusPedido na classe PedidoCliente)
+            // Atualiza o objeto
             pedido.setStatusPedido("Entregue");
 
             // Recarrega a tabela visualmente
@@ -142,7 +141,7 @@ public class PedidosCozinha extends javax.swing.JFrame {
     }//GEN-LAST:event_ButtonAtualizarStatusActionPerformed
     
     private void atualizarTabela() {
-        DefaultTableModel modelo = (DefaultTableModel) tabelaPedidos.getModel();
+        DefaultTableModel modelo = (DefaultTableModel) tabelaPedidosCozinha.getModel();
         modelo.setNumRows(0); // Limpa as linhas vazias que o NetBeans cria por padrão
 
         if (restaurante != null && restaurante.getClientesAtivos() != null) {
@@ -154,7 +153,6 @@ public class PedidosCozinha extends javax.swing.JFrame {
                         StringBuilder itensStr = new StringBuilder();
                         if (pedido.getItensPedido() != null) {
                             for (ItemPedido item : pedido.getItensPedido()) {
-                                // Presume que ItemPedido tem um bom método toString()
                                 itensStr.append(item.getItem().getNome()).append(", ");
                             }
                         }
@@ -220,6 +218,6 @@ public class PedidosCozinha extends javax.swing.JFrame {
     private javax.swing.JButton ButtonAtualizarStatus;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tabelaPedidos;
+    private javax.swing.JTable tabelaPedidosCozinha;
     // End of variables declaration//GEN-END:variables
 }

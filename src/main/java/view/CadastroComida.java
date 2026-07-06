@@ -144,8 +144,6 @@ public class CadastroComida extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPrecoActionPerformed
 
     private void formComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentResized
-
-        
         if (lblLogo != null) {
             int largura = lblLogo.getWidth();
             int altura = lblLogo.getHeight();

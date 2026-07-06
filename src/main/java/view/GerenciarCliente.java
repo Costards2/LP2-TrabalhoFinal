@@ -26,7 +26,7 @@ public class GerenciarCliente extends javax.swing.JFrame {
         
         this.setSize(803, 471);            
         this.setResizable(false);
-        this.setLocationRelativeTo(null); // Centraliza a janela na tela
+        this.setLocationRelativeTo(null);
         
         this.restaurante = restaurante;
         carregarTabela();
@@ -58,7 +58,7 @@ public class GerenciarCliente extends javax.swing.JFrame {
         if (restaurante == null || restaurante.getClientesAtivos() == null) return;
 
         DefaultTableModel modelo = (DefaultTableModel) tabelaClientes.getModel();
-        modelo.setRowCount(0); // Limpa as linhas padrão/antigas
+        modelo.setRowCount(0);
 
         for (Cliente c : restaurante.getClientesAtivos()) {
             modelo.addRow(new Object[]{

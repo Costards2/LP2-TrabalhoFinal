@@ -26,40 +26,22 @@ public class PainelAdm extends javax.swing.JFrame {
         carregarEstatisticas();
     }
 
-    // Método responsável por calcular as estatísticas do restaurante
+    // Calcular as estatísticas do restaurante
     private void carregarEstatisticas() {
         if (restaurante == null) return;
 
         int qtdClientes = 0;
         float bonusTotal = 0f;
-        int pedidosPendentes = 0;
-        int pedidosConcluidos = 0;
 
-        // Calcula dados a partir dos clientes ativos
         if (restaurante.getClientesAtivos() != null) {
             qtdClientes = restaurante.getClientesAtivos().size();
             
             for (Object objCliente : restaurante.getClientesAtivos()) {
                 Cliente c = (Cliente) objCliente;
                 bonusTotal += c.getBonusAcumulado();
-                
-                // Puxa os pedidos que já foram entregues (mas a conta ainda não fechou)
-                if (c.getConta() != null && c.getConta().getPedidos() != null) {
-                    for (Object objPedido : c.getConta().getPedidos()) {
-                        PedidoCliente p = (PedidoCliente) objPedido;
-                        if ("Entregue".equalsIgnoreCase(p.getStatusPedido())) {
-                            pedidosConcluidos++;
-                        }
-                    }
-                }
             }
         }
-
-        // Calcula pedidos que ainda estão na fila da Cozinha
-        if (restaurante.getCozinha() != null && restaurante.getCozinha().verPedidosAbertos() != null) {
-            pedidosPendentes = restaurante.getCozinha().verPedidosAbertos().size();
-        }
-
+        
         // Quantidade de Produtos
         int qtdComidas = restaurante.getComidas() != null ? restaurante.getComidas().size() : 0;
         int qtdBebidas = restaurante.getBebidas() != null ? restaurante.getBebidas().size() : 0;

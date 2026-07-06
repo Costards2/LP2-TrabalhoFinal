@@ -102,7 +102,7 @@ public class Pagamento extends javax.swing.JFrame {
         Cliente c = (Cliente) cmbCliente.getSelectedItem();
         if (c == null) return;
 
-        // Soma o total da conta (Baseado na sua lógica da TelaConta)
+        // Soma o total da conta (Baseado na lógica da TelaConta)
         float totalBruto = 0;
         if (c.getConta() != null && c.getConta().getPedidos() != null) {
             for (PedidoCliente p : c.getConta().getPedidos()) {
@@ -202,7 +202,6 @@ public class Pagamento extends javax.swing.JFrame {
         }
         
         // 3. Chama o método na classe Restaurante (delega a regra de negócio)
-        // A variável 'aplicarBonus' já existe na sua classe Pagamento e guarda o status do bônus
         restaurante.pagarConta(clienteSelecionado, aplicarBonus);
         
         // 4. Exibe mensagem de sucesso

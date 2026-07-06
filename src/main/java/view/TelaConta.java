@@ -87,11 +87,11 @@ public class TelaConta extends javax.swing.JFrame {
         lblBonus = new javax.swing.JLabel();
         txtBonus = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        tabelaValoresBrutoFinal = new javax.swing.JTable();
+        buttonPagamento = new javax.swing.JButton();
+        checkBoxAplicBonus = new javax.swing.JCheckBox();
         jLabel3 = new javax.swing.JLabel();
-        jScrollPane3 = new javax.swing.JScrollPane();
+        tabelaPedidosConta = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -101,13 +101,13 @@ public class TelaConta extends javax.swing.JFrame {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Conta do cliente");
         getContentPane().add(jLabel1);
-        jLabel1.setBounds(240, 100, 253, 27);
+        jLabel1.setBounds(240, 100, 253, 32);
 
         comboClientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         comboClientes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         comboClientes.addActionListener(this::comboClientesActionPerformed);
         getContentPane().add(comboClientes);
-        comboClientes.setBounds(150, 140, 180, 27);
+        comboClientes.setBounds(150, 140, 180, 23);
 
         txtNome.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         getContentPane().add(txtNome);
@@ -116,13 +116,13 @@ public class TelaConta extends javax.swing.JFrame {
         lblBonus.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         lblBonus.setText("Bônus Disponível:");
         getContentPane().add(lblBonus);
-        lblBonus.setBounds(100, 180, 200, 16);
+        lblBonus.setBounds(100, 180, 200, 19);
 
         txtBonus.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         getContentPane().add(txtBonus);
         txtBonus.setBounds(626, 151, 120, 0);
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaValoresBrutoFinal.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null}
             },
@@ -138,22 +138,22 @@ public class TelaConta extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTable2.setMinimumSize(new java.awt.Dimension(30, 30));
-        jScrollPane2.setViewportView(jTable2);
+        tabelaValoresBrutoFinal.setMinimumSize(new java.awt.Dimension(30, 30));
+        jScrollPane2.setViewportView(tabelaValoresBrutoFinal);
 
         getContentPane().add(jScrollPane2);
         jScrollPane2.setBounds(335, 363, 278, 60);
 
-        jButton1.setText("Ir para pagamento");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        getContentPane().add(jButton1);
-        jButton1.setBounds(470, 430, 140, 27);
+        buttonPagamento.setText("Ir para pagamento");
+        buttonPagamento.addActionListener(this::buttonPagamentoActionPerformed);
+        getContentPane().add(buttonPagamento);
+        buttonPagamento.setBounds(470, 430, 140, 23);
 
-        jCheckBox1.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
-        jCheckBox1.setText("Aplicar Bônus");
-        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
-        getContentPane().add(jCheckBox1);
-        jCheckBox1.setBounds(98, 363, 130, 20);
+        checkBoxAplicBonus.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
+        checkBoxAplicBonus.setText("Aplicar Bônus");
+        checkBoxAplicBonus.addActionListener(this::checkBoxAplicBonusActionPerformed);
+        getContentPane().add(checkBoxAplicBonus);
+        checkBoxAplicBonus.setBounds(98, 363, 130, 23);
 
         jLabel3.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         jLabel3.setText("Cliente:");
@@ -184,10 +184,10 @@ public class TelaConta extends javax.swing.JFrame {
             }
         });
         jTable1.setShowGrid(false);
-        jScrollPane3.setViewportView(jTable1);
+        tabelaPedidosConta.setViewportView(jTable1);
 
-        getContentPane().add(jScrollPane3);
-        jScrollPane3.setBounds(98, 201, 515, 150);
+        getContentPane().add(tabelaPedidosConta);
+        tabelaPedidosConta.setBounds(98, 201, 515, 150);
 
         pack();
         setLocationRelativeTo(null);
@@ -214,16 +214,16 @@ public class TelaConta extends javax.swing.JFrame {
             total += p.getValorTotal();
         }
         
-        jTable2.setValueAt(String.format("R$ %.2f", total), 0, 0);
+        tabelaValoresBrutoFinal.setValueAt(String.format("R$ %.2f", total), 0, 0);
         
-        if(jCheckBox1.isSelected()){
-            jTable2.setValueAt(String.format("R$ %.2f", (total - c.getBonusAcumulado() > 0) ? total - c.getBonusAcumulado():0.0f), 0, 1);
+        if(checkBoxAplicBonus.isSelected()){
+            tabelaValoresBrutoFinal.setValueAt(String.format("R$ %.2f", (total - c.getBonusAcumulado() > 0) ? total - c.getBonusAcumulado():0.0f), 0, 1);
         } else {
-            jTable2.setValueAt(String.format("R$ %.2f", total), 0, 1);
+            tabelaValoresBrutoFinal.setValueAt(String.format("R$ %.2f", total), 0, 1);
         }
     }
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void buttonPagamentoActionPerformed(java.awt.event.ActionEvent evt) {
         
         Cliente clienteSelecionado = (Cliente) comboClientes.getSelectedItem();
         
@@ -244,18 +244,18 @@ public class TelaConta extends javax.swing.JFrame {
         
         JOptionPane.showMessageDialog(this, "Redirecionando para pagamento...");
         
-        // 2. Verifica se a checkbox do bônus está marcada
-        boolean usarBonus = jCheckBox1.isSelected();
+        // Verifica se a checkbox do bônus está marcada
+        boolean usarBonus = checkBoxAplicBonus.isSelected();
         
-        // 3. Instancia a tela de Pagamento usando o Construtor 2
+        // Instancia a tela de Pagamento usando o Construtor 2
         Pagamento telaPagamento = new Pagamento(restaurante, clienteSelecionado, usarBonus);
         telaPagamento.setVisible(true);
         
-        // 4. (Opcional) Fecha a tela de Conta após abrir a de pagamento
+        // Fecha a tela de Conta após abrir a de pagamento
         this.dispose();
     }
 
-    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void checkBoxAplicBonusActionPerformed(java.awt.event.ActionEvent evt) {
         Cliente clienteSelecionado = (Cliente) comboClientes.getSelectedItem();
         
         if(clienteSelecionado != null) {
@@ -292,16 +292,16 @@ public class TelaConta extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton buttonPagamento;
+    private javax.swing.JCheckBox checkBoxAplicBonus;
     private javax.swing.JComboBox<String> comboClientes;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
     private javax.swing.JLabel lblBonus;
+    private javax.swing.JScrollPane tabelaPedidosConta;
+    private javax.swing.JTable tabelaValoresBrutoFinal;
     private javax.swing.JLabel txtBonus;
     private javax.swing.JLabel txtNome;
     // End of variables declaration//GEN-END:variables
